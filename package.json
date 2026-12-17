@@ -1,0 +1,17 @@
+{
+  "name": "hackdeck",
+  "version": "0.1.0",
+  "description": "A cross-platform security workbench: tool catalog, guided workflows, scope gate, and live console.",
+  "author": "HackDeck",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "dev": "node scripts/cargo.js run --manifest-path src-tauri/Cargo.toml",
+    "start": "node scripts/cargo.js run --manifest-path src-tauri/Cargo.toml",
+    "build": "node scripts/cargo.js build --release --manifest-path src-tauri/Cargo.toml",
+    "test": "node scripts/cargo.js test --manifest-path src-tauri/Cargo.toml",
+    "check": "node scripts/cargo.js check --manifest-path src-tauri/Cargo.toml",
+    "clean": "node scripts/cargo.js clean --manifest-path src-tauri/Cargo.toml",
+    "icons": "node scripts/make-icons.js"
+  }
+}

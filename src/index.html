@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src ipc: http://ipc.localhost; object-src 'none'; base-uri 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HackDeck</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="titlebar" data-tauri-drag-region>
+      <div class="titlebar-left">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M16 2.8 27.2 9v14L16 29.2 4.8 23V9L16 2.8Z" fill="url(#brandGradient)" opacity=".18"/>
+            <path d="M16 2.8 27.2 9v14L16 29.2 4.8 23V9L16 2.8Z" stroke="url(#brandGradient)" stroke-width="1.4"/>
+            <path d="m10.5 13 4 3-4 3M16.5 19h5" stroke="#dffbff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="brandGradient" x1="5" y1="4" x2="28" y2="29" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#22d3ee"/>
+                <stop offset="1" stop-color="#a78bfa"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">HackDeck</span>
+          <span class="brand-version" id="brand-version">v0.1.0</span>
+        </div>
+        <span class="titlebar-divider"></span>
+        <span class="titlebar-subtitle">Security workbench</span>
+      </div>
+
+      <button class="global-status" id="global-status-button" data-action="toggle-console" title="Toggle console">
+        <span class="status-dot idle" id="global-status-dot"></span>
+        <span id="global-status-text">Ready</span>
+      </button>
+
+      <div class="window-controls">
+        <button class="window-btn" data-action="window-minimize" title="Minimize" aria-label="Minimize">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14"/></svg>
+        </button>
+        <button class="window-btn" data-action="window-toggle-maximize" id="window-max-button" title="Maximize" aria-label="Maximize">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" id="window-max-icon"><rect x="5" y="5" width="14" height="14" rx="1.5"/></svg>
+        </button>
+        <button class="window-btn close" data-action="window-close" title="Close" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="app-body">
+      <aside class="sidebar">
+        <div class="sidebar-label">Workspace</div>
+        <nav class="nav" id="nav"></nav>
+
+        <div class="sidebar-spacer"></div>
+
+        <div class="sidebar-panel" id="sidebar-panel">
+          <div class="sidebar-panel-title">Deck status</div>
+          <div class="sidebar-stat"><span>Tools ready</span><strong id="sidebar-ready">—</strong></div>
+          <div class="sidebar-stat"><span>Scopes</span><strong id="sidebar-scopes">—</strong></div>
+          <div class="sidebar-stat"><span>Runs logged</span><strong id="sidebar-runs">—</strong></div>
+          <div class="sidebar-meter"><span id="sidebar-meter-fill"></span></div>
+          <div class="sidebar-panel-note" id="sidebar-detection-note">Scanning toolchain…</div>
+        </div>
+
+        <div class="sidebar-footer">
+          <button class="sidebar-link" data-action="open-external" data-url="https://github.com/danielmiessler/SecLists">
+            <span class="sidebar-link-icon">↗</span>
+            <span>Wordlists &amp; practice</span>
+          </button>
+          <div class="legal-mini">Authorized targets only.</div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <div class="view-root" id="view-root"></div>
+
+        <section class="console-panel hidden" id="console-panel" aria-label="Command console">
+          <div class="console-head">
+            <div class="console-heading">
+              <span class="console-dot idle" id="console-dot"></span>
+              <div class="console-heading-text">
+                <div class="console-title" id="console-title">Console</div>
+                <div class="console-subtitle" id="console-subtitle">No active process</div>
+              </div>
+            </div>
+            <div class="console-actions">
+              <button class="icon-btn" data-action="console-copy" title="Copy output" aria-label="Copy output">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M15 9V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h4"/></svg>
+              </button>
+              <button class="icon-btn" data-action="console-clear" title="Clear console" aria-label="Clear console">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="m6 7 1 13h10l1-13"/></svg>
+              </button>
+              <button class="icon-btn danger" data-action="console-kill" title="Stop process" aria-label="Stop process">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" stroke="none"/></svg>
+              </button>
+              <button class="icon-btn" data-action="console-close" title="Close console" aria-label="Close console">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="console-body" id="console-body">
+            <pre id="console-output"></pre>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+  <script src="./api.js"></script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

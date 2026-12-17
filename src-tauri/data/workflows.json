@@ -1,0 +1,316 @@
+{
+  "workflows": [
+    {
+      "id": "web-recon",
+      "name": "Web App Recon",
+      "icon": "🌐",
+      "difficulty": "Beginner",
+      "estimated": "10–20 min",
+      "targetMode": "domain",
+      "targetLabel": "Domain or URL",
+      "description": "Map the public surface of a web application: subdomains, live HTTP services, crawlable routes, and safe nuclei checks.",
+      "steps": [
+        {
+          "title": "Enumerate subdomains",
+          "toolId": "subfinder",
+          "args": "-d {{target}} -silent",
+          "note": "Passive enumeration. Review the results and pick in-scope hosts for the next steps."
+        },
+        {
+          "title": "Probe live HTTP services",
+          "toolId": "httpx",
+          "args": "-u {{target}} -title -tech-detect -status-code",
+          "note": "Replace the workflow target with an interesting host from step 1 if you want to inspect it in detail."
+        },
+        {
+          "title": "Crawl for routes",
+          "toolId": "katana",
+          "args": "-u {{target}} -d 2 -silent",
+          "note": "Depth 2 keeps the crawl focused. Add -jc to follow JavaScript endpoints."
+        },
+        {
+          "title": "Run safe vulnerability templates",
+          "toolId": "nuclei",
+          "args": "-u {{target}} -severity low,medium,high,critical",
+          "note": "Start with low/medium checks. Read every finding and verify it manually before reporting it."
+        }
+      ]
+    },
+    {
+      "id": "network-discovery",
+      "name": "Network Discovery",
+      "icon": "📡",
+      "difficulty": "Beginner",
+      "estimated": "10–15 min",
+      "targetMode": "network",
+      "targetLabel": "IP, CIDR, or hostname",
+      "description": "Discover live hosts, expose services, and collect a baseline you can compare against later.",
+      "steps": [
+        {
+          "title": "Find live hosts",
+          "toolId": "nmap",
+          "args": "-sn {{target}}",
+          "note": "A ping sweep is low impact. Use a CIDR scope that matches the lab network."
+        },
+        {
+          "title": "Scan common ports",
+          "toolId": "naabu",
+          "args": "-host {{target}} -top-ports 1000",
+          "note": "Naabu is fast. Keep the target inside your authorized scope."
+        },
+        {
+          "title": "Fingerprint services",
+          "toolId": "nmap",
+          "args": "-sV -T4 {{target}}",
+          "note": "Service/version detection gives you the context needed to prioritize follow-up."
+        },
+        {
+          "title": "Run safe default scripts",
+          "toolId": "nmap",
+          "args": "-sC -sV -oN hackdeck-network.txt {{target}}",
+          "note": "The NSE default category is relatively safe. Review script output before acting on it."
+        }
+      ]
+    },
+    {
+      "id": "username-sweep",
+      "name": "Username Sweep",
+      "icon": "🕵️",
+      "difficulty": "Beginner",
+      "estimated": "5–10 min",
+      "targetMode": "username",
+      "targetLabel": "Username",
+      "description": "Check where a username appears publicly. Useful for personal brand checks, authorized investigations, and CTF prep.",
+      "steps": [
+        {
+          "title": "Search social platforms",
+          "toolId": "sherlock",
+          "args": "{{target}}",
+          "note": "Passive lookups only. Do not use the results to harass or impersonate anyone."
+        },
+        {
+          "title": "Analyze public profiles",
+          "toolId": "social-analyzer",
+          "args": "--username {{target}} --metadata",
+          "note": "Review the confidence ratings instead of treating every hit as a confirmed match."
+        }
+      ]
+    },
+    {
+      "id": "email-footprint",
+      "name": "Email Footprint",
+      "icon": "📧",
+      "difficulty": "Beginner",
+      "estimated": "5 min",
+      "targetMode": "email",
+      "targetLabel": "Email address",
+      "description": "Check public registration footprints and Google-account exposure for an email address you are authorized to investigate.",
+      "steps": [
+        {
+          "title": "Check service registrations",
+          "toolId": "holehe",
+          "args": "{{target}}",
+          "note": "Holehe checks public registration flows without alerting the address owner."
+        },
+        {
+          "title": "Check Google account exposure",
+          "toolId": "ghunt",
+          "args": "email {{target}}",
+          "note": "GHunt needs its own authentication setup. Follow the project documentation first."
+        }
+      ]
+    },
+    {
+      "id": "secret-scan",
+      "name": "Secret Scan",
+      "icon": "🔑",
+      "difficulty": "Intermediate",
+      "estimated": "10–15 min",
+      "targetMode": "path",
+      "targetLabel": "Repository or folder",
+      "description": "Find leaked credentials in source code, git history, and configuration before they reach production.",
+      "steps": [
+        {
+          "title": "Scan the working tree",
+          "toolId": "gitleaks",
+          "args": "detect --source {{target}} --no-git",
+          "note": "Start with the current files. Add --report-format json --report-path gitleaks.json for a machine-readable report."
+        },
+        {
+          "title": "Scan git history",
+          "toolId": "gitleaks",
+          "args": "detect --source {{target}}",
+          "note": "History matters: a key removed from HEAD can still be live."
+        },
+        {
+          "title": "Verify discovered secrets",
+          "toolId": "trufflehog",
+          "args": "filesystem {{target}} --only-verified",
+          "note": "--only-verified reduces noise. Rotate anything real immediately."
+        },
+        {
+          "title": "Review code patterns",
+          "toolId": "semgrep",
+          "args": "--config auto {{target}}",
+          "note": "Semgrep adds source-level security rules beyond secret patterns."
+        }
+      ]
+    },
+    {
+      "id": "container-audit",
+      "name": "Container Supply Chain",
+      "icon": "📦",
+      "difficulty": "Intermediate",
+      "estimated": "10–15 min",
+      "targetMode": "image",
+      "targetLabel": "Container image",
+      "description": "Generate an SBOM and scan a container image for known vulnerabilities before deploying it.",
+      "steps": [
+        {
+          "title": "Generate an SBOM",
+          "toolId": "syft",
+          "args": "{{target}} -o table",
+          "note": "Save the output for a repeatable inventory: syft {{target}} -o spdx-json > sbom.json"
+        },
+        {
+          "title": "Scan for vulnerabilities",
+          "toolId": "grype",
+          "args": "{{target}}",
+          "note": "Grype uses the same package data. Prioritize reachable, exploitable issues."
+        },
+        {
+          "title": "Cross-check with Trivy",
+          "toolId": "trivy",
+          "args": "image {{target}}",
+          "note": "A second scanner catches different advisory sources and misconfigurations."
+        }
+      ]
+    },
+    {
+      "id": "forensics-triage",
+      "name": "Forensics Triage",
+      "icon": "🔬",
+      "difficulty": "Intermediate",
+      "estimated": "10–20 min",
+      "targetMode": "path",
+      "targetLabel": "File or disk image",
+      "description": "A first-pass triage for a suspicious file or image: metadata, embedded content, malware signatures, and carving.",
+      "steps": [
+        {
+          "title": "Inspect metadata",
+          "toolId": "exiftool",
+          "args": "{{target}}",
+          "note": "Look for author, timestamps, software, GPS, and hidden comments."
+        },
+        {
+          "title": "Find embedded content",
+          "toolId": "binwalk",
+          "args": "{{target}}",
+          "note": "Add -e only when you are ready to extract files into a working directory."
+        },
+        {
+          "title": "Scan for malware",
+          "toolId": "clamscan",
+          "args": "--infected {{target}}",
+          "note": "ClamAV is a baseline, not a guarantee. Keep signatures updated with freshclam."
+        },
+        {
+          "title": "Carve recoverable files",
+          "toolId": "foremost",
+          "args": "-i {{target}} -o output",
+          "note": "Useful for disk images and raw media. Inspect the output directory afterward."
+        }
+      ]
+    },
+    {
+      "id": "mobile-apk",
+      "name": "Mobile APK Audit",
+      "icon": "📱",
+      "difficulty": "Intermediate",
+      "estimated": "15–25 min",
+      "targetMode": "path",
+      "targetLabel": "APK file",
+      "description": "Decode an Android package, inspect its manifest and resources, and review decompiled code for risky patterns.",
+      "steps": [
+        {
+          "title": "Decode resources and manifest",
+          "toolId": "apktool",
+          "args": "d {{target}} -o out-apktool",
+          "note": "Start with AndroidManifest.xml: exported components, permissions, and backup settings."
+        },
+        {
+          "title": "Decompile to Java",
+          "toolId": "jadx",
+          "args": "-d out-jadx {{target}}",
+          "note": "Search for hardcoded endpoints, API keys, WebView settings, and insecure storage."
+        },
+        {
+          "title": "Run source rules",
+          "toolId": "semgrep",
+          "args": "--config auto out-jadx",
+          "note": "Semgrep can help triage decompiled source, but expect false positives."
+        }
+      ]
+    },
+    {
+      "id": "password-audit",
+      "name": "Password Audit Lab",
+      "icon": "🔐",
+      "difficulty": "Advanced",
+      "estimated": "15–30 min",
+      "targetMode": "path",
+      "targetLabel": "Hash file",
+      "description": "Benchmark and audit password hashes from a lab or system you own. This workflow is intentionally local-only.",
+      "steps": [
+        {
+          "title": "Benchmark the GPU/CPU",
+          "toolId": "hashcat",
+          "args": "-b",
+          "note": "A benchmark tells you what attack rate is realistic before you commit to a long run."
+        },
+        {
+          "title": "Run a dictionary audit",
+          "toolId": "hashcat",
+          "args": "-m 0 -a 0 {{target}} wordlist.txt",
+          "note": "Replace -m 0 with the correct hash mode for your data. Use a wordlist you are allowed to use."
+        },
+        {
+          "title": "Cross-check with John",
+          "toolId": "john",
+          "args": "{{target}}",
+          "note": "John is useful for formats Hashcat does not cover. Keep the target inside your lab scope."
+        }
+      ]
+    },
+    {
+      "id": "traffic-triage",
+      "name": "Traffic Triage",
+      "icon": "📶",
+      "difficulty": "Beginner",
+      "estimated": "5–10 min",
+      "targetMode": "none",
+      "targetLabel": "",
+      "description": "List capture interfaces, take a short packet sample, and learn the first commands for traffic analysis.",
+      "steps": [
+        {
+          "title": "List capture interfaces",
+          "toolId": "tshark",
+          "args": "-D",
+          "note": "Find the interface number you want to capture from. Avoid busy production links."
+        },
+        {
+          "title": "Capture a short sample",
+          "toolId": "tshark",
+          "args": "-i 1 -c 25",
+          "note": "25 packets is enough to practice. Change the interface number if needed."
+        },
+        {
+          "title": "Try tcpdump",
+          "toolId": "tcpdump",
+          "args": "-i any -c 25",
+          "note": "On Windows, tcpdump needs Npcap; TShark is usually the easier path."
+        }
+      ]
+    }
+  ]
+}

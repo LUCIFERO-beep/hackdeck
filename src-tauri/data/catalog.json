@@ -1,0 +1,3361 @@
+{
+  "tools": [
+    {
+      "id": "nmap",
+      "name": "Nmap",
+      "kind": "cli",
+      "category": "recon",
+      "description": "The reference port scanner. Host discovery, service/version detection, OS fingerprints, and the NSE script library.",
+      "tags": [
+        "port scan",
+        "service detection",
+        "nse",
+        "host discovery"
+      ],
+      "website": "https://nmap.org/",
+      "command": "nmap",
+      "versionArgs": [
+        "--version"
+      ],
+      "targetMode": "network",
+      "risk": "active",
+      "install": {
+        "win32": {
+          "manager": "winget",
+          "package": "Insecure.Nmap"
+        },
+        "darwin": {
+          "manager": "brew",
+          "package": "nmap"
+        },
+        "linux": {
+          "manager": "apt",
+          "package": "nmap"
+        }
+      },
+      "examples": [
+        "-sV -T4 {{target}}",
+        "-sn {{target}}",
+        "-sC -sV -oN hackdeck-nmap.txt {{target}}"
+      ]
+    },
+    {
+      "id": "masscan",
+      "name": "Masscan",
+      "kind": "cli",
+      "category": "recon",
+      "description": "Asynchronous Internet-scale port scanner. Extremely fast, but easy to overdo — keep rates conservative on shared networks.",
+      "tags": [
+        "port scan",
+        "high speed",
+        "internet scale"
+      ],
+      "website": "https://github.com/robertdavidgraham/masscan",
+      "command": "masscan",
+      "versionArgs": [
+        "--version"
+      ],
+      "targetMode": "network",
+      "risk": "active",
+      "install": {
+        "win32": {
+          "manager": "manual",
+          "url": "https://github.com/robertdavidgraham/masscan"
+        },
+        "darwin": {
+          "manager": "brew",
+          "package": "masscan"
+        },
+        "linux": {
+          "manager": "apt",
+          "package": "masscan"
+        }
+      },
+      "examples": [
+        "-p1-1000 --rate 1000 {{target}}"
+      ]
+    },
+    {
+      "id": "naabu",
+      "name": "Naabu",
+      "kind": "cli",
+      "category": "recon",
+      "description": "Fast SYN/CONNECT port scanner from ProjectDiscovery. Pairs well with httpx and nuclei.",
+      "tags": [
+        "port scan",
+        "projectdiscovery",
+        "syn"
+      ],
+      "website": "https://github.com/projectdiscovery/naabu",
+      "command": "naabu",
+      "versionArgs": [
+        "-version"
+      ],
+      "targetMode": "network",
+      "risk": "active",
+      "install": {
+        "win32": {
+          "manager": "go",
+          "package": "github.com/projectdiscovery/naabu/v2/cmd/naabu"
+        },
+        "darwin": {
+          "manager": "go",
+          "package": "github.com/projectdiscovery/naabu/v2/cmd/naabu"
+        },
+        "linux": {
+          "manager": "go",
+          "package": "github.com/projectdiscovery/naabu/v2/cmd/naabu"
+        }
+      },
+      "examples": [
+        "-host {{target}} -top-ports 1000",
+        "-host {{target}} -p 80,443,8080"
+      ]
+    },
+    {
+      "id": "rustscan",
+      "name": "RustScan",
+      "kind": "cli",
+      "category": "recon",
+      "description": "Modern port scanner that hands discovered ports to Nmap for deeper inspection.",
+      "tags": [
+        "port scan",
+        "rust",
+        "nmap"
+      ],
+      "website": "https://github.com/RustScan/RustScan",
+      "command": "rustscan",
+      "versionArgs": [
+        "--version"
+      ],
+      "targetMode": "network",
+      "risk": "active",
+      "install": {
+        "win32": {
+          "manager": "cargo",
+          "package": "rustscan"
+        },
+        "darwin": {
+          "manager": "cargo",
+          "package": "rustscan"
+        },
+        "linux": {
+          "manager": "cargo",
+          "package": "rustscan"
+        }
+      },
+      "examples": [
+        "-a {{target}} -- -sV",
+        "-a {{target}} --range 1-10000"
+      ]
+    },
+    {
+      "id": "subfinder",
+      "name": "Subfinder",
+      "kind": "cli",
+      "category": "recon",
+      "description": "Passive subdomain enumeration using public sources. A fast first step for external attack-surface mapping.",
+      "tags": [
+        "subdomains",
+        "passive",
+        "osint",
+        "projectdiscovery"
+      ],
+      "website": "https://github.com/projectdiscovery/subfinder",
+      "command": "subfinder",
+      "versionArgs": [
+        "-version"
+      ],
+      "targetMode": "domain",
+      "risk": "passive",
+      "install": {
+        "win32": {
+          "manager": "go",
+          "package": "github.com/projectdiscovery/subfinder/v2/cmd/subfinder"
+        },
+        "darwin": {
+          "manager": "go",
+          "package": "github.com/projectdiscovery/subfinder/v2/cmd/subfinder"
+        },
+        "linux": {
+          "manager": "go",
+          "package": "github.com/projectdiscovery/subfinder/v2/cmd/subfinder"
+        }
+      },
+      "examples": [
+        "-d {{target}} -silent",
+        "-d {{target}} -all -silent"
+      ]
+    },
+    {
+      "id": "dnsx",
+      "name": "dnsx",
+      "kind": "cli",
+      "category": "recon",
+      "description": "Fast DNS toolkit for resolving, brute-forcing, and validating records at scale.",
+      "tags": [
+        "dns",
+        "resolve",
+        "projectdiscovery"
+      ],
+      "website": "https://github.com/projectdiscovery/dnsx",
+      "command": "dnsx",
+      "versionArgs": [
+        "-version"
+      ],
+      "targetMode": "domain",
+      "risk": "passive",
+      "install": {
+        "win32": {
+          "manager": "go",
+          "package": "github.com/projectdiscovery/dnsx/cmd/dnsx"
+        },
+        "darwin": {
+          "manager": "go",
+          "package": "github.com/projectdiscovery/dnsx/cmd/dnsx"
+        },
+        "linux": {
+          "manager": "go",
+          "package": "github.com/projectdiscovery/dnsx/cmd/dnsx"
+        }
+      },
+      "examples": [
+        "-d {{target}} -resp",
+        "-d {{target}} -a -resp-only"
+      ]
+    },
+    {
+      "id": "amass",
+      "name": "OWASP Amass",
+      "kind": "cli",
+      "category": "recon",
+      "description": "In-depth attack-surface mapping: passive and active DNS enumeration, graph analysis, and asset discovery.",
+      "tags": [
+        "subdomains",
+        "dns",
+        "attack surface",
+        "owasp"
+      ],
+      "website": "https://owasp.org/www-project-amass/",
+      "command": "amass",
+      "versionArgs": [
+        "-version"
+      ],
+      "targetMode": "domain",
+      "risk": "passive",
+      "install": {
+        "win32": {
+          "manager": "go",
+          "package": "github.com/owasp-amass/amass/v4/cmd/amass"
+        },
+        "darwin": {
+          "manager": "go",
+          "package": "github.com/owasp-amass/amass/v4/cmd/amass"
+        },
+        "linux": {
+          "manager": "go",
+          "package": "github.com/owasp-amass/amass/v4/cmd/amass"
+        }
+      },
+      "examples": [
+        "enum -d {{target}} -passive"
+      ]
+    },
+    {
+      "id": "theharvester",
+      "name": "theHarvester",
+      "kind": "cli",
+      "category": "osint",
+      "description": "Collects emails, hosts, subdomains, and employee names from public sources for a domain.",
+      "tags": [
+        "email",
+        "subdomains",
+        "osint",
+        "people"
+      ],
+      "website": "https://github.com/laramies/theHarvester",
+      "command": "theHarvester",
+      "versionArgs": [
+        "-h"
+      ],
+      "targetMode": "domain",
+      "risk": "passive",
+      "install": {
+        "win32": {
+          "manager": "pipx",
+          "package": "theHarvester"
+        },
+        "darwin": {
+          "manager": "pipx",
+          "package": "theHarvester"
+        },
+        "linux": {
+          "manager": "pipx",
+          "package": "theHarvester"
+        }
+      },
+      "examples": [
+        "-d {{target}} -b all",
+        "-d {{target}} -b duckduckgo,bing -l 200"
+      ]
+    },
+    {
+      "id": "httpx",
+      "name": "httpx",
+      "kind": "cli",
+      "category": "web",
+      "description": "Fast HTTP probe that fingerprints status codes, titles, technologies, TLS, and response metadata.",
+      "tags": [
+        "http",
+        "fingerprint",
+        "projectdiscovery"
+      ],
+      "website": "https://github.com/projectdiscovery/httpx",
+      "command": "httpx",
+      "versionArgs": [
+        "-version"
+      ],
+      "targetMode": "url",
+      "risk": "active",
+      "install": {
+        "win32": {
+          "manager": "go",
+          "package": "github.com/projectdiscovery/httpx/cmd/httpx"
+        },
+        "darwin": {
+          "manager": "go",
+          "package": "github.com/projectdiscovery/httpx/cmd/httpx"
+        },
+        "linux": {
+          "manager": "go",
+          "package": "github.com/projectdiscovery/httpx/cmd/httpx"
+        }
+      },
+      "examples": [
+        "-u {{target}} -title -tech-detect -status-code",
+        "-u {{target}} -sc -cl -ct"
+      ]
+    },
+    {
+      "id": "katana",
+      "name": "Katana",
+      "kind": "cli",
+      "category": "web",
+      "description": "Next-generation crawler for discovering endpoints, forms, and JavaScript-driven routes.",
+      "tags": [
+        "crawler",
+        "spider",
+        "javascript",
+        "projectdiscovery"
+      ],
+      "website": "https://github.com/projectdiscovery/katana",
+      "command": "katana",
+      "versionArgs": [
+        "-version"
+      ],
+      "targetMode": "url",
+      "risk": "active",
+      "install": {
+        "win32": {
+          "manager": "go",
+          "package": "github.com/projectdiscovery/katana/cmd/katana"
+        },
+        "darwin": {
+          "manager": "go",
+          "package": "github.com/projectdiscovery/katana/cmd/katana"
+        },
+        "linux": {
+          "manager": "go",
+          "package": "github.com/projectdiscovery/katana/cmd/katana"
+        }
+      },
+      "examples": [
+        "-u {{target}} -d 2 -silent",
+        "-u {{target}} -jc -d 2 -silent"
+      ]
+    },
+    {
+      "id": "nuclei",
+      "name": "Nuclei",
+      "kind": "cli",
+      "category": "web",
+      "description": "Template-driven vulnerability scanner with a huge community template library. Start with safe, low-severity checks.",
+      "tags": [
+        "vulnerability scan",
+        "templates",
+        "cve",
+        "projectdiscovery"
+      ],
+      "website": "https://github.com/projectdiscovery/nuclei",
+      "command": "nuclei",
+      "versionArgs": [
+        "-version"
+      ],
+      "targetMode": "url",
+      "risk": "active",
+      "install": {
+        "win32": {
+          "manager": "go",
+          "package": "github.com/projectdiscovery/nuclei/v3/cmd/nuclei"
+        },
+        "darwin": {
+          "manager": "go",
+          "package": "github.com/projectdiscovery/nuclei/v3/cmd/nuclei"
+        },
+        "linux": {
+          "manager": "go",
+          "package": "github.com/projectdiscovery/nuclei/v3/cmd/nuclei"
+        }
+      },
+      "examples": [
+        "-u {{target}} -severity low,medium,high,critical",
+        "-u {{target}} -tags cve -severity high,critical"
+      ]
+    },
+    {
+      "id": "ffuf",
+      "name": "ffuf",
+      "kind": "cli",
+      "category": "web",
+      "description": "Fast web fuzzer for directories, parameters, virtual hosts, and more. Bring your own wordlist.",
+      "tags": [
+        "fuzzing",
+        "directory brute force",
+        "parameters"
+      ],
+      "website": "https://github.com/ffuf/ffuf",
+      "command": "ffuf",
+      "versionArgs": [
+        "-V"
+      ],
+      "targetMode": "url",
+      "risk": "active",
+      "install": {
+        "win32": {
+          "manager": "go",
+          "package": "github.com/ffuf/ffuf/v2"
+        },
+        "darwin": {
+          "manager": "go",
+          "package": "github.com/ffuf/ffuf/v2"
+        },
+        "linux": {
+          "manager": "go",
+          "package": "github.com/ffuf/ffuf/v2"
+        }
+      },
+      "examples": [
+        "-u {{target}}/FUZZ -w wordlist.txt -mc 200,301,302,403",
+        "-u {{target}}?FUZZ=test -w params.txt -mc 200"
+      ]
+    },
+    {
+      "id": "gobuster",
+      "name": "Gobuster",
+      "kind": "cli",
+      "category": "web",
+      "description": "Classic brute-force tool for directories, DNS, vhosts, and cloud buckets.",
+      "tags": [
+        "directory brute force",
+        "dns",
+        "vhost"
+      ],
+      "website": "https://github.com/OJ/gobuster",
+      "command": "gobuster",
+      "versionArgs": [
+        "version"
+      ],
+      "targetMode": "url",
+      "risk": "active",
+      "install": {
+        "win32": {
+          "manager": "go",
+          "package": "github.com/OJ/gobuster/v3"
+        },
+        "darwin": {
+          "manager": "go",
+          "package": "github.com/OJ/gobuster/v3"
+        },
+        "linux": {
+          "manager": "go",
+          "package": "github.com/OJ/gobuster/v3"
+        }
+      },
+      "examples": [
+        "dir -u {{target}} -w wordlist.txt",
+        "vhost -u {{target}} -w wordlist.txt"
+      ]
+    },
+    {
+      "id": "feroxbuster",
+      "name": "Feroxbuster",
+      "kind": "cli",
+      "category": "web",
+      "description": "Recursive content discovery in Rust with smart filtering and wildcard handling.",
+      "tags": [
+        "directory brute force",
+        "recursive",
+        "rust"
+      ],
+      "website": "https://github.com/epi052/feroxbuster",
+      "command": "feroxbuster",
+      "versionArgs": [
+        "--version"
+      ],
+      "targetMode": "url",
+      "risk": "active",
+      "install": {
+        "win32": {
+          "manager": "cargo",
+          "package": "feroxbuster"
+        },
+        "darwin": {
+          "manager": "cargo",
+          "package": "feroxbuster"
+        },
+        "linux": {
+          "manager": "cargo",
+          "package": "feroxbuster"
+        }
+      },
+      "examples": [
+        "-u {{target}} -w wordlist.txt",
+        "-u {{target}} -w wordlist.txt -d 2"
+      ]
+    },
+    {
+      "id": "dirsearch",
+      "name": "dirsearch",
+      "kind": "cli",
+      "category": "web",
+      "description": "Web path scanner with sensible defaults, extensions, and recursion.",
+      "tags": [
+        "directory brute force",
+        "python"
+      ],
+      "website": "https://github.com/maurosoria/dirsearch",
+      "command": "dirsearch",
+      "versionArgs": [
+        "--version"
+      ],
+      "targetMode": "url",
+      "risk": "active",
+      "install": {
+        "win32": {
+          "manager": "pipx",
+          "package": "dirsearch"
+        },
+        "darwin": {
+          "manager": "pipx",
+          "package": "dirsearch"
+        },
+        "linux": {
+          "manager": "pipx",
+          "package": "dirsearch"
+        }
+      },
+      "examples": [
+        "-u {{target}} -e php,html,js",
+        "-u {{target}} -w wordlist.txt"
+      ]
+    },
+    {
+      "id": "nikto",
+      "name": "Nikto",
+      "kind": "cli",
+      "category": "web",
+      "description": "Long-running web server scanner for dangerous files, outdated software, and common misconfigurations.",
+      "tags": [
+        "web server",
+        "misconfiguration",
+        "scanner"
+      ],
+      "website": "https://github.com/sullo/nikto",
+      "command": "nikto",
+      "versionArgs": [
+        "-Version"
+      ],
+      "targetMode": "url",
+      "risk": "active",
+      "install": {
+        "win32": {
+          "manager": "manual",
+          "url": "https://github.com/sullo/nikto"
+        },
+        "darwin": {
+          "manager": "brew",
+          "package": "nikto"
+        },
+        "linux": {
+          "manager": "apt",
+          "package": "nikto"
+        }
+      },
+      "examples": [
+        "-h {{target}}",
+        "-h {{target}} -Tuning 123bde"
+      ]
+    },
+    {
+      "id": "sqlmap",
+      "name": "sqlmap",
+      "kind": "cli",
+      "category": "web",
+      "description": "Automatic SQL-injection detection and exploitation framework. Use only against systems you are explicitly authorized to test.",
+      "tags": [
+        "sql injection",
+        "database",
+        "exploitation"
+      ],
+      "website": "https://sqlmap.org/",
+      "command": "sqlmap",
+      "versionArgs": [
+        "--version"
+      ],
+      "targetMode": "url",
+      "risk": "active",
+      "install": {
+        "win32": {
+          "manager": "pipx",
+          "package": "sqlmap"
+        },
+        "darwin": {
+          "manager": "pipx",
+          "package": "sqlmap"
+        },
+        "linux": {
+          "manager": "pipx",
+          "package": "sqlmap"
+        }
+      },
+      "examples": [
+        "-u {{target}} --batch --level 1 --risk 1",
+        "-u {{target}} --batch --dbs"
+      ]
+    },
+    {
+      "id": "wpscan",
+      "name": "WPScan",
+      "kind": "cli",
+      "category": "web",
+      "description": "WordPress vulnerability scanner: core version, plugins, themes, users, and known CVEs.",
+      "tags": [
+        "wordpress",
+        "cms",
+        "vulnerability scan"
+      ],
+      "website": "https://wpscan.com/",
+      "command": "wpscan",
+      "versionArgs": [
+        "--version"
+      ],
+      "targetMode": "url",
+      "risk": "active",
+      "install": {
+        "win32": {
+          "manager": "gem",
+          "package": "wpscan"
+        },
+        "darwin": {
+          "manager": "gem",
+          "package": "wpscan"
+        },
+        "linux": {
+          "manager": "gem",
+          "package": "wpscan"
+        }
+      },
+      "examples": [
+        "--url {{target}} --enumerate vp",
+        "--url {{target}} --enumerate u"
+      ]
+    },
+    {
+      "id": "whatweb",
+      "name": "WhatWeb",
+      "kind": "cli",
+      "category": "web",
+      "description": "Fingerprints web technologies, frameworks, servers, and embedded devices.",
+      "tags": [
+        "fingerprint",
+        "cms",
+        "technology"
+      ],
+      "website": "https://github.com/urbanadventurer/WhatWeb",
+      "command": "whatweb",
+      "versionArgs": [
+        "--version"
+      ],
+      "targetMode": "url",
+      "risk": "active",
+      "install": {
+        "win32": {
+          "manager": "manual",
+          "url": "https://github.com/urbanadventurer/WhatWeb"
+        },
+        "darwin": {
+          "manager": "brew",
+          "package": "whatweb"
+        },
+        "linux": {
+          "manager": "apt",
+          "package": "whatweb"
+        }
+      },
+      "examples": [
+        "{{target}}",
+        "--aggressive {{target}}"
+      ]
+    },
+    {
+      "id": "wafw00f",
+      "name": "WAFW00F",
+      "kind": "cli",
+      "category": "web",
+      "description": "Detects and fingerprints web application firewalls in front of a target.",
+      "tags": [
+        "waf",
+        "fingerprint",
+        "python"
+      ],
+      "website": "https://github.com/EnableSecurity/wafw00f",
+      "command": "wafw00f",
+      "versionArgs": [
+        "--version"
+      ],
+      "targetMode": "url",
+      "risk": "active",
+      "install": {
+        "win32": {
+          "manager": "pipx",
+          "package": "wafw00f"
+        },
+        "darwin": {
+          "manager": "pipx",
+          "package": "wafw00f"
+        },
+        "linux": {
+          "manager": "pipx",
+          "package": "wafw00f"
+        }
+      },
+      "examples": [
+        "{{target}}"
+      ]
+    },
+    {
+      "id": "mitmproxy",
+      "name": "mitmproxy",
+      "kind": "cli",
+      "category": "web",
+      "description": "Interactive HTTPS proxy and traffic inspector. Great for debugging your own apps and APIs.",
+      "tags": [
+        "proxy",
+        "https",
+        "intercept",
+        "api"
+      ],
+      "website": "https://mitmproxy.org/",
+      "command": "mitmproxy",
+      "versionArgs": [
+        "--version"
+      ],
+      "targetMode": "none",
+      "risk": "local",
+      "install": {
+        "win32": {
+          "manager": "pipx",
+          "package": "mitmproxy"
+        },
+        "darwin": {
+          "manager": "pipx",
+          "package": "mitmproxy"
+        },
+        "linux": {
+          "manager": "pipx",
+          "package": "mitmproxy"
+        }
+      },
+      "examples": [
+        "--mode regular --listen-port 8080"
+      ]
+    },
+    {
+      "id": "sherlock",
+      "name": "Sherlock",
+      "kind": "cli",
+      "category": "osint",
+      "description": "Hunts for a username across hundreds of social networks and public sites.",
+      "tags": [
+        "username",
+        "social media",
+        "people"
+      ],
+      "website": "https://github.com/sherlock-project/sherlock",
+      "command": "sherlock",
+      "versionArgs": [
+        "--version"
+      ],
+      "targetMode": "username",
+      "risk": "passive",
+      "install": {
+        "win32": {
+          "manager": "pipx",
+          "package": "sherlock-project"
+        },
+        "darwin": {
+          "manager": "pipx",
+          "package": "sherlock-project"
+        },
+        "linux": {
+          "manager": "pipx",
+          "package": "sherlock-project"
+        }
+      },
+      "examples": [
+        "{{target}}",
+        "{{target}} --timeout 10"
+      ]
+    },
+    {
+      "id": "holehe",
+      "name": "Holehe",
+      "kind": "cli",
+      "category": "osint",
+      "description": "Checks whether an email address is registered on many public services, without alerting the target.",
+      "tags": [
+        "email",
+        "registration",
+        "people"
+      ],
+      "website": "https://github.com/megadose/holehe",
+      "command": "holehe",
+      "versionArgs": [
+        "--version"
+      ],
+      "targetMode": "email",
+      "risk": "passive",
+      "install": {
+        "win32": {
+          "manager": "pipx",
+          "package": "holehe"
+        },
+        "darwin": {
+          "manager": "pipx",
+          "package": "holehe"
+        },
+        "linux": {
+          "manager": "pipx",
+          "package": "holehe"
+        }
+      },
+      "examples": [
+        "{{target}}"
+      ]
+    },
+    {
+      "id": "ghunt",
+      "name": "GHunt",
+      "kind": "cli",
+      "category": "osint",
+      "description": "Google account OSINT: public profile data, possible YouTube presence, and linked identifiers.",
+      "tags": [
+        "google",
+        "email",
+        "people"
+      ],
+      "website": "https://github.com/mxrch/GHunt",
+      "command": "ghunt",
+      "versionArgs": [
+        "--version"
+      ],
+      "targetMode": "email",
+      "risk": "passive",
+      "install": {
+        "win32": {
+          "manager": "pipx",
+          "package": "ghunt"
+        },
+        "darwin": {
+          "manager": "pipx",
+          "package": "ghunt"
+        },
+        "linux": {
+          "manager": "pipx",
+          "package": "ghunt"
+        }
+      },
+      "examples": [
+        "email {{target}}"
+      ]
+    },
+    {
+      "id": "social-analyzer",
+      "name": "Social Analyzer",
+      "kind": "cli",
+      "category": "osint",
+      "description": "Finds and analyzes a username across a large catalog of social platforms.",
+      "tags": [
+        "username",
+        "social media",
+        "people"
+      ],
+      "website": "https://github.com/qeeqbox/social-analyzer",
+      "command": "social-analyzer",
+      "versionArgs": [
+        "--version"
+      ],
+      "targetMode": "username",
+      "risk": "passive",
+      "install": {
+        "win32": {
+          "manager": "pipx",
+          "package": "social-analyzer"
+        },
+        "darwin": {
+          "manager": "pipx",
+          "package": "social-analyzer"
+        },
+        "linux": {
+          "manager": "pipx",
+          "package": "social-analyzer"
+        }
+      },
+      "examples": [
+        "--username {{target}} --metadata"
+      ]
+    },
+    {
+      "id": "recon-ng",
+      "name": "Recon-ng",
+      "kind": "cli",
+      "category": "osint",
+      "description": "Modular reconnaissance framework with workspaces, modules, and database-backed findings.",
+      "tags": [
+        "framework",
+        "recon",
+        "database"
+      ],
+      "website": "https://github.com/lanmaster53/recon-ng",
+      "command": "recon-ng",
+      "versionArgs": [
+        "--version"
+      ],
+      "targetMode": "none",
+      "risk": "passive",
+      "install": {
+        "win32": {
+          "manager": "pipx",
+          "package": "recon-ng"
+        },
+        "darwin": {
+          "manager": "pipx",
+          "package": "recon-ng"
+        },
+        "linux": {
+          "manager": "pipx",
+          "package": "recon-ng"
+        }
+      },
+      "examples": [
+        "-h"
+      ]
+    },
+    {
+      "id": "spiderfoot",
+      "name": "SpiderFoot",
+      "kind": "cli",
+      "category": "osint",
+      "description": "Automated OSINT correlation engine with hundreds of modules and a web UI.",
+      "tags": [
+        "automation",
+        "correlation",
+        "osint"
+      ],
+      "website": "https://www.spiderfoot.net/",
+      "command": "spiderfoot",
+      "versionArgs": [
+        "-h"
+      ],
+      "targetMode": "domain",
+      "risk": "passive",
+      "install": {
+        "win32": {
+          "manager": "pipx",
+          "package": "spiderfoot"
+        },
+        "darwin": {
+          "manager": "pipx",
+          "package": "spiderfoot"
+        },
+        "linux": {
+          "manager": "pipx",
+          "package": "spiderfoot"
+        }
+      },
+      "examples": [
+        "-s {{target}} -m all"
+      ]
+    },
+    {
+      "id": "shodan",
+      "name": "Shodan CLI",
+      "kind": "cli",
+      "category": "osint",
+      "description": "Query Shodan from the terminal: hosts, services, banners, and exposed devices. Requires a Shodan API key.",
+      "tags": [
+        "shodan",
+        "internet",
+        "exposure",
+        "api"
+      ],
+      "website": "https://cli.shodan.io/",
+      "command": "shodan",
+      "versionArgs": [
+        "--version"
+      ],
+      "targetMode": "network",
+      "risk": "passive",
+      "install": {
+        "win32": {
+          "manager": "pipx",
+          "package": "shodan"
+        },
+        "darwin": {
+          "manager": "pipx",
+          "package": "shodan"
+        },
+        "linux": {
+          "manager": "pipx",
+          "package": "shodan"
+        }
+      },
+      "examples": [
+        "host {{target}}",
+        "search {{target}}"
+      ]
+    },
+    {
+      "id": "hashcat",
+      "name": "Hashcat",
+      "kind": "cli",
+      "category": "passwords",
+      "description": "GPU-accelerated password recovery and hash auditing. Use only on hashes and systems you own.",
+      "tags": [
+        "hash cracking",
+        "gpu",
+        "password audit"
+      ],
+      "website": "https://hashcat.net/hashcat/",
+      "command": "hashcat",
+      "versionArgs": [
+        "--version"
+      ],
+      "targetMode": "path",
+      "risk": "local",
+      "install": {
+        "win32": {
+          "manager": "manual",
+          "url": "https://hashcat.net/hashcat/",
+          "note": "Download the Windows binary or install via Chocolatey"
+        },
+        "darwin": {
+          "manager": "brew",
+          "package": "hashcat"
+        },
+        "linux": {
+          "manager": "apt",
+          "package": "hashcat"
+        }
+      },
+      "examples": [
+        "-m 0 -a 0 {{target}} wordlist.txt",
+        "-m 0 -a 3 {{target}} ?a?a?a?a?a?a"
+      ]
+    },
+    {
+      "id": "john",
+      "name": "John the Ripper",
+      "kind": "cli",
+      "category": "passwords",
+      "description": "Classic password cracker with many hash formats and rule-based attacks.",
+      "tags": [
+        "hash cracking",
+        "password audit",
+        "cpu"
+      ],
+      "website": "https://www.openwall.com/john/",
+      "command": "john",
+      "versionArgs": [
+        "--version"
+      ],
+      "targetMode": "path",
+      "risk": "local",
+      "install": {
+        "win32": {
+          "manager": "manual",
+          "url": "https://www.openwall.com/john/"
+        },
+        "darwin": {
+          "manager": "brew",
+          "package": "john-jumbo"
+        },
+        "linux": {
+          "manager": "apt",
+          "package": "john"
+        }
+      },
+      "examples": [
+        "{{target}}",
+        "--wordlist=wordlist.txt {{target}}"
+      ]
+    },
+    {
+      "id": "hydra",
+      "name": "Hydra",
+      "kind": "cli",
+      "category": "passwords",
+      "description": "Network login auditor for SSH, FTP, HTTP, and dozens of other protocols. Authorized systems only.",
+      "tags": [
+        "login audit",
+        "brute force",
+        "network"
+      ],
+      "website": "https://github.com/vanhauser-thc/thc-hydra",
+      "command": "hydra",
+      "versionArgs": [
+        "-h"
+      ],
+      "targetMode": "network",
+      "risk": "active",
+      "install": {
+        "win32": {
+          "manager": "manual",
+          "url": "https://github.com/vanhauser-thc/thc-hydra"
+        },
+        "darwin": {
+          "manager": "brew",
+          "package": "hydra"
+        },
+        "linux": {
+          "manager": "apt",
+          "package": "hydra"
+        }
+      },
+      "examples": [
+        "-l admin -P passwords.txt ssh://{{target}}",
+        "-L users.txt -P passwords.txt {{target}} http-post-form \"/login:user=^USER^&pass=^PASS^:F=denied\""
+      ]
+    },
+    {
+      "id": "crunch",
+      "name": "Crunch",
+      "kind": "cli",
+      "category": "passwords",
+      "description": "Generates custom wordlists from character sets, patterns, and length rules.",
+      "tags": [
+        "wordlist",
+        "generator",
+        "password audit"
+      ],
+      "website": "https://sourceforge.net/projects/crunch-wordlist/",
+      "command": "crunch",
+      "versionArgs": [
+        "-h"
+      ],
+      "targetMode": "none",
+      "risk": "local",
+      "install": {
+        "win32": {
+          "manager": "manual",
+          "url": "https://sourceforge.net/projects/crunch-wordlist/"
+        },
+        "darwin": {
+          "manager": "brew",
+          "package": "crunch"
+        },
+        "linux": {
+          "manager": "apt",
+          "package": "crunch"
+        }
+      },
+      "examples": [
+        "8 8 abc123 -o wordlist.txt",
+        "6 8 -t pass%% -o wordlist.txt"
+      ]
+    },
+    {
+      "id": "cewl",
+      "name": "CeWL",
+      "kind": "cli",
+      "category": "passwords",
+      "description": "Builds a targeted wordlist by spidering a site you control or are authorized to assess.",
+      "tags": [
+        "wordlist",
+        "crawler",
+        "password audit"
+      ],
+      "website": "https://github.com/digininja/CeWL",
+      "command": "cewl",
+      "versionArgs": [
+        "--version"
+      ],
+      "targetMode": "url",
+      "risk": "active",
+      "install": {
+        "win32": {
+          "manager": "gem",
+          "package": "cewl"
+        },
+        "darwin": {
+          "manager": "gem",
+          "package": "cewl"
+        },
+        "linux": {
+          "manager": "gem",
+          "package": "cewl"
+        }
+      },
+      "examples": [
+        "{{target}} -d 2 -m 5 -w words.txt"
+      ]
+    },
+    {
+      "id": "impacket",
+      "name": "Impacket",
+      "kind": "cli",
+      "category": "passwords",
+      "description": "Python toolkit for Windows/AD protocols. A research suite of individual scripts, not a single scanner.",
+      "tags": [
+        "active directory",
+        "smb",
+        "kerberos",
+        "python"
+      ],
+      "website": "https://github.com/fortra/impacket",
+      "command": "impacket-GetADUsers",
+      "versionArgs": [
+        "-h"
+      ],
+      "targetMode": "none",
+      "risk": "active",
+      "install": {
+        "win32": {
+          "manager": "pipx",
+          "package": "impacket"
+        },
+        "darwin": {
+          "manager": "pipx",
+          "package": "impacket"
+        },
+        "linux": {
+          "manager": "pipx",
+          "package": "impacket"
+        }
+      },
+      "examples": [
+        "-h"
+      ]
+    },
+    {
+      "id": "aircrack-ng",
+      "name": "Aircrack-ng",
+      "kind": "cli",
+      "category": "wireless",
+      "description": "Wireless security auditing suite: capture, handshake analysis, and WEP/WPA key recovery. Own networks only.",
+      "tags": [
+        "wifi",
+        "wpa",
+        "capture",
+        "wireless"
+      ],
+      "website": "https://www.aircrack-ng.org/",
+      "command": "aircrack-ng",
+      "versionArgs": [
+        "--help"
+      ],
+      "targetMode": "path",
+      "risk": "local",
+      "install": {
+        "win32": {
+          "manager": "manual",
+          "url": "https://www.aircrack-ng.org/"
+        },
+        "darwin": {
+          "manager": "brew",
+          "package": "aircrack-ng"
+        },
+        "linux": {
+          "manager": "apt",
+          "package": "aircrack-ng"
+        }
+      },
+      "examples": [
+        "-w wordlist.txt {{target}}"
+      ]
+    },
+    {
+      "id": "bettercap",
+      "name": "Bettercap",
+      "kind": "cli",
+      "category": "wireless",
+      "description": "Swiss-army knife for network reconnaissance and MITM testing on networks you control.",
+      "tags": [
+        "mitm",
+        "network",
+        "wifi",
+        "recon"
+      ],
+      "website": "https://www.bettercap.org/",
+      "command": "bettercap",
+      "versionArgs": [
+        "-version"
+      ],
+      "targetMode": "none",
+      "risk": "active",
+      "install": {
+        "win32": {
+          "manager": "go",
+          "package": "github.com/bettercap/bettercap"
+        },
+        "darwin": {
+          "manager": "go",
+          "package": "github.com/bettercap/bettercap"
+        },
+        "linux": {
+          "manager": "go",
+          "package": "github.com/bettercap/bettercap"
+        }
+      },
+      "examples": [
+        "-eval \"net.probe on; net.show\"",
+        "-iface eth0 -eval \"net.probe on; net.show\""
+      ]
+    },
+    {
+      "id": "kismet",
+      "name": "Kismet",
+      "kind": "cli",
+      "category": "wireless",
+      "description": "Wireless detector, sniffer, and intrusion-detection system for Wi-Fi, Bluetooth, and RF.",
+      "tags": [
+        "wifi",
+        "ids",
+        "sniffer",
+        "wireless"
+      ],
+      "website": "https://www.kismetwireless.net/",
+      "command": "kismet",
+      "versionArgs": [
+        "--version"
+      ],
+      "targetMode": "none",
+      "risk": "active",
+      "install": {
+        "win32": {
+          "manager": "manual",
+          "url": "https://www.kismetwireless.net/"
+        },
+        "darwin": {
+          "manager": "brew",
+          "package": "kismet"
+        },
+        "linux": {
+          "manager": "apt",
+          "package": "kismet"
+        }
+      },
+      "examples": [
+        "-c wlan0"
+      ]
+    },
+    {
+      "id": "tshark",
+      "name": "TShark",
+      "kind": "cli",
+      "category": "wireless",
+      "description": "Command-line Wireshark. Capture and dissect packets with filters and field extraction.",
+      "tags": [
+        "packet capture",
+        "pcap",
+        "wireshark",
+        "analysis"
+      ],
+      "website": "https://www.wireshark.org/",
+      "command": "tshark",
+      "versionArgs": [
+        "--version"
+      ],
+      "targetMode": "none",
+      "risk": "local",
+      "install": {
+        "win32": {
+          "manager": "winget",
+          "package": "WiresharkFoundation.Wireshark"
+        },
+        "darwin": {
+          "manager": "brew",
+          "package": "wireshark"
+        },
+        "linux": {
+          "manager": "apt",
+          "package": "tshark"
+        }
+      },
+      "examples": [
+        "-i 1 -c 25",
+        "-r capture.pcap -Y http.request"
+      ]
+    },
+    {
+      "id": "tcpdump",
+      "name": "tcpdump",
+      "kind": "cli",
+      "category": "wireless",
+      "description": "Low-level packet capture. Usually preinstalled on macOS and Linux; Windows needs Npcap.",
+      "tags": [
+        "packet capture",
+        "pcap",
+        "cli"
+      ],
+      "website": "https://www.tcpdump.org/",
+      "command": "tcpdump",
+      "versionArgs": [
+        "--version"
+      ],
+      "targetMode": "none",
+      "risk": "local",
+      "install": {
+        "win32": {
+          "manager": "manual",
+          "url": "https://www.tcpdump.org/"
+        },
+        "darwin": {
+          "manager": "builtin"
+        },
+        "linux": {
+          "manager": "apt",
+          "package": "tcpdump"
+        }
+      },
+      "examples": [
+        "-i any -c 25",
+        "-i any -w capture.pcap"
+      ]
+    },
+    {
+      "id": "proxychains4",
+      "name": "Proxychains-ng",
+      "kind": "cli",
+      "category": "wireless",
+      "description": "Forces TCP connections from a command through a proxy chain. Useful for authorized testing through Tor or a lab proxy.",
+      "tags": [
+        "proxy",
+        "tor",
+        "routing"
+      ],
+      "website": "https://github.com/rofl0r/proxychains-ng",
+      "command": "proxychains4",
+      "versionArgs": [
+        "--help"
+      ],
+      "targetMode": "none",
+      "risk": "local",
+      "install": {
+        "win32": {
+          "manager": "manual",
+          "url": "https://github.com/rofl0r/proxychains-ng"
+        },
+        "darwin": {
+          "manager": "brew",
+          "package": "proxychains-ng"
+        },
+        "linux": {
+          "manager": "apt",
+          "package": "proxychains4"
+        }
+      },
+      "examples": [
+        "curl -s https://example.com",
+        "nmap -sT -Pn 127.0.0.1"
+      ]
+    },
+    {
+      "id": "tor",
+      "name": "Tor",
+      "kind": "cli",
+      "category": "wireless",
+      "description": "Starts a local Tor SOCKS proxy. Useful for privacy research and reaching .onion services.",
+      "tags": [
+        "tor",
+        "socks",
+        "privacy"
+      ],
+      "website": "https://www.torproject.org/",
+      "command": "tor",
+      "versionArgs": [
+        "--version"
+      ],
+      "targetMode": "none",
+      "risk": "local",
+      "install": {
+        "win32": {
+          "manager": "winget",
+          "package": "TorProject.TorBrowser"
+        },
+        "darwin": {
+          "manager": "brew",
+          "package": "tor"
+        },
+        "linux": {
+          "manager": "apt",
+          "package": "tor"
+        }
+      },
+      "examples": [
+        "--SocksPort 9050"
+      ]
+    },
+    {
+      "id": "openvpn",
+      "name": "OpenVPN",
+      "kind": "cli",
+      "category": "wireless",
+      "description": "Connect to a VPN profile. Handy for authorized lab networks and remote environments.",
+      "tags": [
+        "vpn",
+        "tunnel",
+        "config"
+      ],
+      "website": "https://openvpn.net/community/",
+      "command": "openvpn",
+      "versionArgs": [
+        "--version"
+      ],
+      "targetMode": "path",
+      "risk": "local",
+      "install": {
+        "win32": {
+          "manager": "winget",
+          "package": "OpenVPNTechnologies.OpenVPN"
+        },
+        "darwin": {
+          "manager": "brew",
+          "package": "openvpn"
+        },
+        "linux": {
+          "manager": "apt",
+          "package": "openvpn"
+        }
+      },
+      "examples": [
+        "--config {{target}}"
+      ]
+    },
+    {
+      "id": "exiftool",
+      "name": "ExifTool",
+      "kind": "cli",
+      "category": "forensics",
+      "description": "Reads and writes metadata in images, documents, videos, and hundreds of file formats.",
+      "tags": [
+        "metadata",
+        "exif",
+        "files",
+        "osint"
+      ],
+      "website": "https://exiftool.org/",
+      "command": "exiftool",
+      "versionArgs": [
+        "-ver"
+      ],
+      "targetMode": "path",
+      "risk": "local",
+      "install": {
+        "win32": {
+          "manager": "winget",
+          "package": "OliverBetz.ExifTool"
+        },
+        "darwin": {
+          "manager": "brew",
+          "package": "exiftool"
+        },
+        "linux": {
+          "manager": "apt",
+          "package": "libimage-exiftool-perl"
+        }
+      },
+      "examples": [
+        "{{target}}",
+        "-a -u -g1 {{target}}"
+      ]
+    },
+    {
+      "id": "binwalk",
+      "name": "Binwalk",
+      "kind": "cli",
+      "category": "forensics",
+      "description": "Firmware and binary analysis: signatures, embedded files, entropy, and extraction.",
+      "tags": [
+        "firmware",
+        "embedded",
+        "extraction",
+        "binary"
+      ],
+      "website": "https://github.com/ReFirmLabs/binwalk",
+      "command": "binwalk",
+      "versionArgs": [
+        "--help"
+      ],
+      "targetMode": "path",
+      "risk": "local",
+      "install": {
+        "win32": {
+          "manager": "pipx",
+          "package": "binwalk"
+        },
+        "darwin": {
+          "manager": "pipx",
+          "package": "binwalk"
+        },
+        "linux": {
+          "manager": "pipx",
+          "package": "binwalk"
+        }
+      },
+      "examples": [
+        "{{target}}",
+        "-e {{target}}"
+      ]
+    },
+    {
+      "id": "foremost",
+      "name": "Foremost",
+      "kind": "cli",
+      "category": "forensics",
+      "description": "File carving from disk images and raw media using headers, footers, and internal structures.",
+      "tags": [
+        "carving",
+        "disk image",
+        "recovery"
+      ],
+      "website": "https://foremost.sourceforge.net/",
+      "command": "foremost",
+      "versionArgs": [
+        "-V"
+      ],
+      "targetMode": "path",
+      "risk": "local",
+      "install": {
+        "win32": {
+          "manager": "manual",
+          "url": "https://foremost.sourceforge.net/"
+        },
+        "darwin": {
+          "manager": "brew",
+          "package": "foremost"
+        },
+        "linux": {
+          "manager": "apt",
+          "package": "foremost"
+        }
+      },
+      "examples": [
+        "-i {{target}} -o output"
+      ]
+    },
+    {
+      "id": "steghide",
+      "name": "Steghide",
+      "kind": "cli",
+      "category": "forensics",
+      "description": "Embeds and extracts data in JPEG, BMP, WAV, and AU files. Useful for steganography challenges.",
+      "tags": [
+        "steganography",
+        "images",
+        "ctf"
+      ],
+      "website": "https://steghide.sourceforge.net/",
+      "command": "steghide",
+      "versionArgs": [
+        "--version"
+      ],
+      "targetMode": "path",
+      "risk": "local",
+      "install": {
+        "win32": {
+          "manager": "manual",
+          "url": "https://steghide.sourceforge.net/"
+        },
+        "darwin": {
+          "manager": "brew",
+          "package": "steghide"
+        },
+        "linux": {
+          "manager": "apt",
+          "package": "steghide"
+        }
+      },
+      "examples": [
+        "info {{target}}",
+        "extract -sf {{target}}"
+      ]
+    },
+    {
+      "id": "zsteg",
+      "name": "zsteg",
+      "kind": "cli",
+      "category": "forensics",
+      "description": "Detects and extracts data hidden in PNG and BMP images by scanning bit planes and channels.",
+      "tags": [
+        "steganography",
+        "png",
+        "ctf"
+      ],
+      "website": "https://github.com/zed-0xff/zsteg",
+      "command": "zsteg",
+      "versionArgs": [
+        "--version"
+      ],
+      "targetMode": "path",
+      "risk": "local",
+      "install": {
+        "win32": {
+          "manager": "gem",
+          "package": "zsteg"
+        },
+        "darwin": {
+          "manager": "gem",
+          "package": "zsteg"
+        },
+        "linux": {
+          "manager": "gem",
+          "package": "zsteg"
+        }
+      },
+      "examples": [
+        "{{target}}",
+        "-a {{target}}"
+      ]
+    },
+    {
+      "id": "yara",
+      "name": "YARA",
+      "kind": "cli",
+      "category": "forensics",
+      "description": "Pattern-matching engine for malware identification and file classification using rules.",
+      "tags": [
+        "malware",
+        "rules",
+        "classification"
+      ],
+      "website": "https://virustotal.github.io/yara/",
+      "command": "yara",
+      "versionArgs": [
+        "--version"
+      ],
+      "targetMode": "path",
+      "risk": "local",
+      "install": {
+        "win32": {
+          "manager": "manual",
+          "url": "https://virustotal.github.io/yara/"
+        },
+        "darwin": {
+          "manager": "brew",
+          "package": "yara"
+        },
+        "linux": {
+          "manager": "apt",
+          "package": "yara"
+        }
+      },
+      "examples": [
+        "rules.yar {{target}}"
+      ]
+    },
+    {
+      "id": "clamscan",
+      "name": "ClamAV",
+      "kind": "cli",
+      "category": "forensics",
+      "description": "Open-source antivirus scanner for files, mail, and on-demand malware triage.",
+      "tags": [
+        "antivirus",
+        "malware",
+        "scan"
+      ],
+      "website": "https://www.clamav.net/",
+      "command": "clamscan",
+      "versionArgs": [
+        "--version"
+      ],
+      "targetMode": "path",
+      "risk": "local",
+      "install": {
+        "win32": {
+          "manager": "winget",
+          "package": "Cisco.ClamAV"
+        },
+        "darwin": {
+          "manager": "brew",
+          "package": "clamav"
+        },
+        "linux": {
+          "manager": "apt",
+          "package": "clamav"
+        }
+      },
+      "examples": [
+        "--infected {{target}}",
+        "-r --infected {{target}}"
+      ]
+    },
+    {
+      "id": "vol",
+      "name": "Volatility 3",
+      "kind": "cli",
+      "category": "forensics",
+      "description": "Memory forensics framework for extracting processes, connections, and artifacts from RAM images.",
+      "tags": [
+        "memory",
+        "ram",
+        "incident response"
+      ],
+      "website": "https://github.com/volatilityfoundation/volatility3",
+      "command": "vol",
+      "versionArgs": [
+        "--version"
+      ],
+      "targetMode": "path",
+      "risk": "local",
+      "install": {
+        "win32": {
+          "manager": "pipx",
+          "package": "volatility3"
+        },
+        "darwin": {
+          "manager": "pipx",
+          "package": "volatility3"
+        },
+        "linux": {
+          "manager": "pipx",
+          "package": "volatility3"
+        }
+      },
+      "examples": [
+        "-f {{target}} windows.info",
+        "-f {{target}} windows.pslist"
+      ]
+    },
+    {
+      "id": "osqueryi",
+      "name": "osqueryi",
+      "kind": "cli",
+      "category": "forensics",
+      "description": "Query your operating system like a database for processes, sockets, users, and persistence.",
+      "tags": [
+        "endpoint",
+        "sql",
+        "visibility",
+        "dfir"
+      ],
+      "website": "https://www.osquery.io/",
+      "command": "osqueryi",
+      "versionArgs": [
+        "--version"
+      ],
+      "targetMode": "none",
+      "risk": "local",
+      "install": {
+        "win32": {
+          "manager": "winget",
+          "package": "osquery.osquery"
+        },
+        "darwin": {
+          "manager": "brew",
+          "package": "osquery"
+        },
+        "linux": {
+          "manager": "manual",
+          "url": "https://osquery.io/downloads/"
+        }
+      },
+      "examples": [
+        "\"SELECT * FROM processes LIMIT 5;\"",
+        "\"SELECT * FROM listening_ports;\""
+      ]
+    },
+    {
+      "id": "fls",
+      "name": "Sleuth Kit (fls)",
+      "kind": "cli",
+      "category": "forensics",
+      "description": "Lists files and directories inside disk images, including deleted entries.",
+      "tags": [
+        "disk image",
+        "deleted files",
+        "dfir"
+      ],
+      "website": "https://www.sleuthkit.org/",
+      "command": "fls",
+      "versionArgs": [
+        "-V"
+      ],
+      "targetMode": "path",
+      "risk": "local",
+      "install": {
+        "win32": {
+          "manager": "manual",
+          "url": "https://www.sleuthkit.org/"
+        },
+        "darwin": {
+          "manager": "brew",
+          "package": "sleuthkit"
+        },
+        "linux": {
+          "manager": "apt",
+          "package": "sleuthkit"
+        }
+      },
+      "examples": [
+        "-l {{target}}",
+        "-r -p {{target}}"
+      ]
+    },
+    {
+      "id": "gitleaks",
+      "name": "Gitleaks",
+      "kind": "cli",
+      "category": "code",
+      "description": "Scans git history and working trees for hardcoded secrets, keys, and tokens.",
+      "tags": [
+        "secrets",
+        "git",
+        "sast"
+      ],
+      "website": "https://github.com/gitleaks/gitleaks",
+      "command": "gitleaks",
+      "versionArgs": [
+        "version"
+      ],
+      "targetMode": "path",
+      "risk": "local",
+      "install": {
+        "win32": {
+          "manager": "go",
+          "package": "github.com/gitleaks/gitleaks/v8"
+        },
+        "darwin": {
+          "manager": "go",
+          "package": "github.com/gitleaks/gitleaks/v8"
+        },
+        "linux": {
+          "manager": "go",
+          "package": "github.com/gitleaks/gitleaks/v8"
+        }
+      },
+      "examples": [
+        "detect --source {{target}} --no-git",
+        "detect --source {{target}} --report-format json --report-path gitleaks.json"
+      ]
+    },
+    {
+      "id": "trufflehog",
+      "name": "TruffleHog",
+      "kind": "cli",
+      "category": "code",
+      "description": "Finds and verifies secrets across git repositories, filesystems, and CI logs.",
+      "tags": [
+        "secrets",
+        "verification",
+        "git"
+      ],
+      "website": "https://github.com/trufflesecurity/trufflehog",
+      "command": "trufflehog",
+      "versionArgs": [
+        "--version"
+      ],
+      "targetMode": "path",
+      "risk": "local",
+      "install": {
+        "win32": {
+          "manager": "go",
+          "package": "github.com/trufflesecurity/trufflehog/v3"
+        },
+        "darwin": {
+          "manager": "go",
+          "package": "github.com/trufflesecurity/trufflehog/v3"
+        },
+        "linux": {
+          "manager": "go",
+          "package": "github.com/trufflesecurity/trufflehog/v3"
+        }
+      },
+      "examples": [
+        "filesystem {{target}} --only-verified",
+        "git file://{{target}} --only-verified"
+      ]
+    },
+    {
+      "id": "semgrep",
+      "name": "Semgrep",
+      "kind": "cli",
+      "category": "code",
+      "description": "Fast, pattern-based static analysis for security bugs and insecure code across many languages.",
+      "tags": [
+        "sast",
+        "static analysis",
+        "rules"
+      ],
+      "website": "https://semgrep.dev/",
+      "command": "semgrep",
+      "versionArgs": [
+        "--version"
+      ],
+      "targetMode": "path",
+      "risk": "local",
+      "install": {
+        "win32": {
+          "manager": "pipx",
+          "package": "semgrep"
+        },
+        "darwin": {
+          "manager": "pipx",
+          "package": "semgrep"
+        },
+        "linux": {
+          "manager": "pipx",
+          "package": "semgrep"
+        }
+      },
+      "examples": [
+        "--config auto {{target}}",
+        "--config p/owasp-top-ten {{target}}"
+      ]
+    },
+    {
+      "id": "bandit",
+      "name": "Bandit",
+      "kind": "cli",
+      "category": "code",
+      "description": "Security linter for Python: finds common injection, crypto, and configuration issues.",
+      "tags": [
+        "python",
+        "sast",
+        "linter"
+      ],
+      "website": "https://github.com/PyCQA/bandit",
+      "command": "bandit",
+      "versionArgs": [
+        "--version"
+      ],
+      "targetMode": "path",
+      "risk": "local",
+      "install": {
+        "win32": {
+          "manager": "pipx",
+          "package": "bandit"
+        },
+        "darwin": {
+          "manager": "pipx",
+          "package": "bandit"
+        },
+        "linux": {
+          "manager": "pipx",
+          "package": "bandit"
+        }
+      },
+      "examples": [
+        "-r {{target}}",
+        "-r {{target}} -f json -o bandit.json"
+      ]
+    },
+    {
+      "id": "syft",
+      "name": "Syft",
+      "kind": "cli",
+      "category": "code",
+      "description": "Generates a software bill of materials (SBOM) for container images and filesystems.",
+      "tags": [
+        "sbom",
+        "containers",
+        "supply chain"
+      ],
+      "website": "https://github.com/anchore/syft",
+      "command": "syft",
+      "versionArgs": [
+        "version"
+      ],
+      "targetMode": "image",
+      "risk": "local",
+      "install": {
+        "win32": {
+          "manager": "go",
+          "package": "github.com/anchore/syft/cmd/syft"
+        },
+        "darwin": {
+          "manager": "go",
+          "package": "github.com/anchore/syft/cmd/syft"
+        },
+        "linux": {
+          "manager": "go",
+          "package": "github.com/anchore/syft/cmd/syft"
+        }
+      },
+      "examples": [
+        "{{target}} -o table",
+        "{{target}} -o spdx-json > sbom.json"
+      ]
+    },
+    {
+      "id": "grype",
+      "name": "Grype",
+      "kind": "cli",
+      "category": "code",
+      "description": "Vulnerability scanner for container images and filesystems, powered by Syft SBOM data.",
+      "tags": [
+        "vulnerabilities",
+        "containers",
+        "cve"
+      ],
+      "website": "https://github.com/anchore/grype",
+      "command": "grype",
+      "versionArgs": [
+        "version"
+      ],
+      "targetMode": "image",
+      "risk": "local",
+      "install": {
+        "win32": {
+          "manager": "go",
+          "package": "github.com/anchore/grype/cmd/grype"
+        },
+        "darwin": {
+          "manager": "go",
+          "package": "github.com/anchore/grype/cmd/grype"
+        },
+        "linux": {
+          "manager": "go",
+          "package": "github.com/anchore/grype/cmd/grype"
+        }
+      },
+      "examples": [
+        "{{target}}",
+        "{{target}} -o json > grype.json"
+      ]
+    },
+    {
+      "id": "trivy",
+      "name": "Trivy",
+      "kind": "cli",
+      "category": "code",
+      "description": "All-in-one scanner for container images, filesystems, repositories, IaC, and secrets.",
+      "tags": [
+        "containers",
+        "iac",
+        "secrets",
+        "cve"
+      ],
+      "website": "https://trivy.dev/",
+      "command": "trivy",
+      "versionArgs": [
+        "--version"
+      ],
+      "targetMode": "image",
+      "risk": "local",
+      "install": {
+        "win32": {
+          "manager": "go",
+          "package": "github.com/aquasecurity/trivy/cmd/trivy"
+        },
+        "darwin": {
+          "manager": "go",
+          "package": "github.com/aquasecurity/trivy/cmd/trivy"
+        },
+        "linux": {
+          "manager": "go",
+          "package": "github.com/aquasecurity/trivy/cmd/trivy"
+        }
+      },
+      "examples": [
+        "image {{target}}",
+        "fs {{target}}"
+      ]
+    },
+    {
+      "id": "checkov",
+      "name": "Checkov",
+      "kind": "cli",
+      "category": "code",
+      "description": "Static analysis for infrastructure-as-code: Terraform, Kubernetes, Dockerfiles, and cloud templates.",
+      "tags": [
+        "iac",
+        "terraform",
+        "kubernetes",
+        "sast"
+      ],
+      "website": "https://www.checkov.io/",
+      "command": "checkov",
+      "versionArgs": [
+        "--version"
+      ],
+      "targetMode": "path",
+      "risk": "local",
+      "install": {
+        "win32": {
+          "manager": "pipx",
+          "package": "checkov"
+        },
+        "darwin": {
+          "manager": "pipx",
+          "package": "checkov"
+        },
+        "linux": {
+          "manager": "pipx",
+          "package": "checkov"
+        }
+      },
+      "examples": [
+        "-d {{target}}",
+        "-d {{target}} -o json"
+      ]
+    },
+    {
+      "id": "hadolint",
+      "name": "Hadolint",
+      "kind": "cli",
+      "category": "code",
+      "description": "Dockerfile linter that catches security and best-practice issues before an image is built.",
+      "tags": [
+        "docker",
+        "linter",
+        "containers"
+      ],
+      "website": "https://github.com/hadolint/hadolint",
+      "command": "hadolint",
+      "versionArgs": [
+        "--version"
+      ],
+      "targetMode": "path",
+      "risk": "local",
+      "install": {
+        "win32": {
+          "manager": "manual",
+          "url": "https://github.com/hadolint/hadolint"
+        },
+        "darwin": {
+          "manager": "brew",
+          "package": "hadolint"
+        },
+        "linux": {
+          "manager": "manual",
+          "url": "https://github.com/hadolint/hadolint"
+        }
+      },
+      "examples": [
+        "{{target}}"
+      ]
+    },
+    {
+      "id": "docker",
+      "name": "Docker",
+      "kind": "cli",
+      "category": "cloud",
+      "description": "Build, run, and inspect containers. The foundation for many local security labs.",
+      "tags": [
+        "containers",
+        "runtime",
+        "lab"
+      ],
+      "website": "https://www.docker.com/",
+      "command": "docker",
+      "versionArgs": [
+        "--version"
+      ],
+      "targetMode": "none",
+      "risk": "local",
+      "install": {
+        "win32": {
+          "manager": "winget",
+          "package": "Docker.DockerDesktop"
+        },
+        "darwin": {
+          "manager": "brew",
+          "package": "--cask docker"
+        },
+        "linux": {
+          "manager": "apt",
+          "package": "docker.io"
+        }
+      },
+      "examples": [
+        "ps",
+        "images"
+      ]
+    },
+    {
+      "id": "kubectl",
+      "name": "kubectl",
+      "kind": "cli",
+      "category": "cloud",
+      "description": "Kubernetes command-line client for inspecting clusters, pods, secrets, and RBAC.",
+      "tags": [
+        "kubernetes",
+        "cluster",
+        "cloud"
+      ],
+      "website": "https://kubernetes.io/docs/tasks/tools/",
+      "command": "kubectl",
+      "versionArgs": [
+        "version",
+        "--client"
+      ],
+      "targetMode": "none",
+      "risk": "local",
+      "install": {
+        "win32": {
+          "manager": "winget",
+          "package": "Kubernetes.kubectl"
+        },
+        "darwin": {
+          "manager": "brew",
+          "package": "kubectl"
+        },
+        "linux": {
+          "manager": "manual",
+          "url": "https://kubernetes.io/docs/tasks/tools/"
+        }
+      },
+      "examples": [
+        "get pods",
+        "get secrets"
+      ]
+    },
+    {
+      "id": "aws",
+      "name": "AWS CLI",
+      "kind": "cli",
+      "category": "cloud",
+      "description": "Official AWS command-line client. Audit your own account configuration and permissions.",
+      "tags": [
+        "aws",
+        "cloud",
+        "iam"
+      ],
+      "website": "https://aws.amazon.com/cli/",
+      "command": "aws",
+      "versionArgs": [
+        "--version"
+      ],
+      "targetMode": "none",
+      "risk": "local",
+      "install": {
+        "win32": {
+          "manager": "winget",
+          "package": "Amazon.AWSCLI"
+        },
+        "darwin": {
+          "manager": "brew",
+          "package": "awscli"
+        },
+        "linux": {
+          "manager": "apt",
+          "package": "awscli"
+        }
+      },
+      "examples": [
+        "sts get-caller-identity",
+        "iam list-users"
+      ]
+    },
+    {
+      "id": "az",
+      "name": "Azure CLI",
+      "kind": "cli",
+      "category": "cloud",
+      "description": "Manage and audit Azure resources, identities, and subscriptions.",
+      "tags": [
+        "azure",
+        "cloud",
+        "iam"
+      ],
+      "website": "https://learn.microsoft.com/cli/azure/",
+      "command": "az",
+      "versionArgs": [
+        "version"
+      ],
+      "targetMode": "none",
+      "risk": "local",
+      "install": {
+        "win32": {
+          "manager": "winget",
+          "package": "Microsoft.AzureCLI"
+        },
+        "darwin": {
+          "manager": "brew",
+          "package": "azure-cli"
+        },
+        "linux": {
+          "manager": "manual",
+          "url": "https://learn.microsoft.com/cli/azure/install-azure-cli-linux"
+        }
+      },
+      "examples": [
+        "account show",
+        "ad signed-in-user show"
+      ]
+    },
+    {
+      "id": "gcloud",
+      "name": "Google Cloud CLI",
+      "kind": "cli",
+      "category": "cloud",
+      "description": "Manage and audit Google Cloud projects, IAM, storage, and compute resources.",
+      "tags": [
+        "gcp",
+        "cloud",
+        "iam"
+      ],
+      "website": "https://cloud.google.com/sdk/docs/install",
+      "command": "gcloud",
+      "versionArgs": [
+        "version"
+      ],
+      "targetMode": "none",
+      "risk": "local",
+      "install": {
+        "win32": {
+          "manager": "winget",
+          "package": "Google.CloudSDK"
+        },
+        "darwin": {
+          "manager": "brew",
+          "package": "--cask google-cloud-sdk"
+        },
+        "linux": {
+          "manager": "manual",
+          "url": "https://cloud.google.com/sdk/docs/install"
+        }
+      },
+      "examples": [
+        "auth list",
+        "projects list"
+      ]
+    },
+    {
+      "id": "terraform",
+      "name": "Terraform",
+      "kind": "cli",
+      "category": "cloud",
+      "description": "Infrastructure-as-code CLI. Plan and validate cloud changes before applying them.",
+      "tags": [
+        "iac",
+        "cloud",
+        "infrastructure"
+      ],
+      "website": "https://developer.hashicorp.com/terraform",
+      "command": "terraform",
+      "versionArgs": [
+        "version"
+      ],
+      "targetMode": "none",
+      "risk": "local",
+      "install": {
+        "win32": {
+          "manager": "winget",
+          "package": "Hashicorp.Terraform"
+        },
+        "darwin": {
+          "manager": "brew",
+          "package": "terraform"
+        },
+        "linux": {
+          "manager": "manual",
+          "url": "https://developer.hashicorp.com/terraform/install"
+        }
+      },
+      "examples": [
+        "version",
+        "plan"
+      ]
+    },
+    {
+      "id": "r2",
+      "name": "radare2",
+      "kind": "cli",
+      "category": "binary",
+      "description": "Advanced command-line reverse-engineering framework: disassembly, debugging, binary patching, and analysis.",
+      "tags": [
+        "reverse engineering",
+        "disassembly",
+        "binary"
+      ],
+      "website": "https://rada.re/n/radare2.html",
+      "command": "r2",
+      "versionArgs": [
+        "-v"
+      ],
+      "targetMode": "path",
+      "risk": "local",
+      "install": {
+        "win32": {
+          "manager": "manual",
+          "url": "https://rada.re/n/radare2.html"
+        },
+        "darwin": {
+          "manager": "brew",
+          "package": "radare2"
+        },
+        "linux": {
+          "manager": "apt",
+          "package": "radare2"
+        }
+      },
+      "examples": [
+        "-A {{target}}",
+        "-A -q -c \"afl\" {{target}}"
+      ]
+    },
+    {
+      "id": "jadx",
+      "name": "JADX",
+      "kind": "cli",
+      "category": "binary",
+      "description": "Decompiles Android DEX/APK files into readable Java source.",
+      "tags": [
+        "android",
+        "apk",
+        "decompile",
+        "mobile"
+      ],
+      "website": "https://github.com/skylot/jadx",
+      "command": "jadx",
+      "versionArgs": [
+        "--version"
+      ],
+      "targetMode": "path",
+      "risk": "local",
+      "install": {
+        "win32": {
+          "manager": "manual",
+          "url": "https://github.com/skylot/jadx"
+        },
+        "darwin": {
+          "manager": "brew",
+          "package": "jadx"
+        },
+        "linux": {
+          "manager": "apt",
+          "package": "jadx"
+        }
+      },
+      "examples": [
+        "-d out {{target}}",
+        "--deobf -d out {{target}}"
+      ]
+    },
+    {
+      "id": "apktool",
+      "name": "Apktool",
+      "kind": "cli",
+      "category": "binary",
+      "description": "Decodes and rebuilds Android APK resources, manifests, and smali code.",
+      "tags": [
+        "android",
+        "apk",
+        "smali",
+        "mobile"
+      ],
+      "website": "https://apktool.org/",
+      "command": "apktool",
+      "versionArgs": [
+        "--version"
+      ],
+      "targetMode": "path",
+      "risk": "local",
+      "install": {
+        "win32": {
+          "manager": "manual",
+          "url": "https://apktool.org/"
+        },
+        "darwin": {
+          "manager": "brew",
+          "package": "apktool"
+        },
+        "linux": {
+          "manager": "apt",
+          "package": "apktool"
+        }
+      },
+      "examples": [
+        "d {{target}} -o out",
+        "b out -o rebuilt.apk"
+      ]
+    },
+    {
+      "id": "frida",
+      "name": "Frida",
+      "kind": "cli",
+      "category": "binary",
+      "description": "Dynamic instrumentation toolkit for mobile and desktop apps. Debug your own apps and research labs.",
+      "tags": [
+        "instrumentation",
+        "mobile",
+        "runtime",
+        "reverse engineering"
+      ],
+      "website": "https://frida.re/",
+      "command": "frida",
+      "versionArgs": [
+        "--version"
+      ],
+      "targetMode": "none",
+      "risk": "local",
+      "install": {
+        "win32": {
+          "manager": "pipx",
+          "package": "frida-tools"
+        },
+        "darwin": {
+          "manager": "pipx",
+          "package": "frida-tools"
+        },
+        "linux": {
+          "manager": "pipx",
+          "package": "frida-tools"
+        }
+      },
+      "examples": [
+        "-U -l script.js",
+        "-U -f com.example.app"
+      ]
+    },
+    {
+      "id": "python",
+      "name": "Python 3",
+      "kind": "cli",
+      "category": "utilities",
+      "description": "Runtime for a large part of the security tool ecosystem. Required by pipx-based tools.",
+      "tags": [
+        "runtime",
+        "python",
+        "prerequisite"
+      ],
+      "website": "https://www.python.org/",
+      "command": "python",
+      "altCommands": [
+        "python3",
+        "py"
+      ],
+      "versionArgs": [
+        "--version"
+      ],
+      "targetMode": "none",
+      "risk": "local",
+      "install": {
+        "win32": {
+          "manager": "winget",
+          "package": "Python.Python.3.12"
+        },
+        "darwin": {
+          "manager": "brew",
+          "package": "python"
+        },
+        "linux": {
+          "manager": "apt",
+          "package": "python3"
+        }
+      },
+      "examples": [
+        "--version"
+      ]
+    },
+    {
+      "id": "pipx",
+      "name": "pipx",
+      "kind": "cli",
+      "category": "utilities",
+      "description": "Installs Python CLI tools in isolated environments. The clean way to add sqlmap, semgrep, and friends.",
+      "tags": [
+        "python",
+        "package manager",
+        "prerequisite"
+      ],
+      "website": "https://pipx.pypa.io/",
+      "command": "pipx",
+      "versionArgs": [
+        "--version"
+      ],
+      "targetMode": "none",
+      "risk": "local",
+      "install": {
+        "win32": {
+          "manager": "python",
+          "package": "pipx"
+        },
+        "darwin": {
+          "manager": "python",
+          "package": "pipx"
+        },
+        "linux": {
+          "manager": "python",
+          "package": "pipx"
+        }
+      },
+      "examples": [
+        "--version",
+        "list"
+      ]
+    },
+    {
+      "id": "go",
+      "name": "Go",
+      "kind": "cli",
+      "category": "utilities",
+      "description": "Go toolchain. Required for ProjectDiscovery tools, Gitleaks, Syft, and other single-binary utilities.",
+      "tags": [
+        "runtime",
+        "go",
+        "prerequisite"
+      ],
+      "website": "https://go.dev/",
+      "command": "go",
+      "versionArgs": [
+        "version"
+      ],
+      "targetMode": "none",
+      "risk": "local",
+      "install": {
+        "win32": {
+          "manager": "winget",
+          "package": "GoLang.Go"
+        },
+        "darwin": {
+          "manager": "brew",
+          "package": "go"
+        },
+        "linux": {
+          "manager": "apt",
+          "package": "golang-go"
+        }
+      },
+      "examples": [
+        "version"
+      ]
+    },
+    {
+      "id": "git",
+      "name": "Git",
+      "kind": "cli",
+      "category": "utilities",
+      "description": "Version control and the easiest way to clone security tooling and lab repositories.",
+      "tags": [
+        "runtime",
+        "vcs",
+        "prerequisite"
+      ],
+      "website": "https://git-scm.com/",
+      "command": "git",
+      "versionArgs": [
+        "--version"
+      ],
+      "targetMode": "none",
+      "risk": "local",
+      "install": {
+        "win32": {
+          "manager": "winget",
+          "package": "Git.Git"
+        },
+        "darwin": {
+          "manager": "brew",
+          "package": "git"
+        },
+        "linux": {
+          "manager": "apt",
+          "package": "git"
+        }
+      },
+      "examples": [
+        "--version"
+      ]
+    },
+    {
+      "id": "node",
+      "name": "Node.js",
+      "kind": "cli",
+      "category": "utilities",
+      "description": "JavaScript runtime. Used by many web tooling packages and local labs.",
+      "tags": [
+        "runtime",
+        "javascript",
+        "prerequisite"
+      ],
+      "website": "https://nodejs.org/",
+      "command": "node",
+      "versionArgs": [
+        "--version"
+      ],
+      "targetMode": "none",
+      "risk": "local",
+      "install": {
+        "win32": {
+          "manager": "winget",
+          "package": "OpenJS.NodeJS.LTS"
+        },
+        "darwin": {
+          "manager": "brew",
+          "package": "node"
+        },
+        "linux": {
+          "manager": "apt",
+          "package": "nodejs"
+        }
+      },
+      "examples": [
+        "--version"
+      ]
+    },
+    {
+      "id": "ruby",
+      "name": "Ruby",
+      "kind": "cli",
+      "category": "utilities",
+      "description": "Ruby runtime for WPScan, CeWL, zsteg, and other gem-based tools.",
+      "tags": [
+        "runtime",
+        "ruby",
+        "prerequisite"
+      ],
+      "website": "https://www.ruby-lang.org/",
+      "command": "ruby",
+      "versionArgs": [
+        "--version"
+      ],
+      "targetMode": "none",
+      "risk": "local",
+      "install": {
+        "win32": {
+          "manager": "winget",
+          "package": "RubyInstallerTeam.RubyWithDevKit.3.2"
+        },
+        "darwin": {
+          "manager": "brew",
+          "package": "ruby"
+        },
+        "linux": {
+          "manager": "apt",
+          "package": "ruby-full"
+        }
+      },
+      "examples": [
+        "--version"
+      ]
+    },
+    {
+      "id": "cargo",
+      "name": "Rust / Cargo",
+      "kind": "cli",
+      "category": "utilities",
+      "description": "Rust toolchain for cargo-installed tools such as Feroxbuster and RustScan.",
+      "tags": [
+        "runtime",
+        "rust",
+        "prerequisite"
+      ],
+      "website": "https://www.rust-lang.org/",
+      "command": "cargo",
+      "versionArgs": [
+        "--version"
+      ],
+      "targetMode": "none",
+      "risk": "local",
+      "install": {
+        "win32": {
+          "manager": "winget",
+          "package": "Rustlang.Rustup"
+        },
+        "darwin": {
+          "manager": "brew",
+          "package": "rustup"
+        },
+        "linux": {
+          "manager": "apt",
+          "package": "cargo"
+        }
+      },
+      "examples": [
+        "--version"
+      ]
+    },
+    {
+      "id": "jq",
+      "name": "jq",
+      "kind": "cli",
+      "category": "utilities",
+      "description": "Command-line JSON processor. Makes scanner output readable and scriptable.",
+      "tags": [
+        "json",
+        "utility",
+        "cli"
+      ],
+      "website": "https://jqlang.github.io/jq/",
+      "command": "jq",
+      "versionArgs": [
+        "--version"
+      ],
+      "targetMode": "none",
+      "risk": "local",
+      "install": {
+        "win32": {
+          "manager": "winget",
+          "package": "jqlang.jq"
+        },
+        "darwin": {
+          "manager": "brew",
+          "package": "jq"
+        },
+        "linux": {
+          "manager": "apt",
+          "package": "jq"
+        }
+      },
+      "examples": [
+        "--version"
+      ]
+    },
+    {
+      "id": "7z",
+      "name": "7-Zip",
+      "kind": "cli",
+      "category": "utilities",
+      "description": "Archive utility for extracting wordlists, firmware, and lab artifacts.",
+      "tags": [
+        "archive",
+        "utility",
+        "extract"
+      ],
+      "website": "https://www.7-zip.org/",
+      "command": "7z",
+      "versionArgs": [
+        "i"
+      ],
+      "targetMode": "none",
+      "risk": "local",
+      "install": {
+        "win32": {
+          "manager": "winget",
+          "package": "7zip.7zip"
+        },
+        "darwin": {
+          "manager": "brew",
+          "package": "sevenzip"
+        },
+        "linux": {
+          "manager": "apt",
+          "package": "p7zip-full"
+        }
+      },
+      "examples": [
+        "i"
+      ]
+    },
+    {
+      "id": "code",
+      "name": "VS Code",
+      "kind": "cli",
+      "category": "utilities",
+      "description": "Editor for scripts, notes, and reviewing tool output. Not a security tool by itself.",
+      "tags": [
+        "editor",
+        "utility",
+        "ide"
+      ],
+      "website": "https://code.visualstudio.com/",
+      "command": "code",
+      "versionArgs": [
+        "--version"
+      ],
+      "targetMode": "none",
+      "risk": "local",
+      "install": {
+        "win32": {
+          "manager": "winget",
+          "package": "Microsoft.VisualStudioCode"
+        },
+        "darwin": {
+          "manager": "brew",
+          "package": "--cask visual-studio-code"
+        },
+        "linux": {
+          "manager": "manual",
+          "url": "https://code.visualstudio.com/docs/setup/linux"
+        }
+      },
+      "examples": [
+        "--version"
+      ]
+    },
+    {
+      "id": "cyberchef",
+      "name": "CyberChef",
+      "kind": "web",
+      "category": "webtools",
+      "description": "The cyber Swiss Army knife: encode, decode, hash, parse, and transform data in the browser.",
+      "tags": [
+        "encoding",
+        "hashing",
+        "data",
+        "reference"
+      ],
+      "url": "https://gchq.github.io/CyberChef/",
+      "website": "https://gchq.github.io/CyberChef/"
+    },
+    {
+      "id": "shodan-search",
+      "name": "Shodan Search",
+      "kind": "web",
+      "category": "webtools",
+      "description": "Search engine for Internet-connected devices and exposed services.",
+      "tags": [
+        "shodan",
+        "exposure",
+        "osint"
+      ],
+      "url": "https://www.shodan.io/",
+      "website": "https://www.shodan.io/"
+    },
+    {
+      "id": "censys-search",
+      "name": "Censys Search",
+      "kind": "web",
+      "category": "webtools",
+      "description": "Internet-wide asset and certificate search.",
+      "tags": [
+        "certificates",
+        "assets",
+        "osint"
+      ],
+      "url": "https://search.censys.io/",
+      "website": "https://search.censys.io/"
+    },
+    {
+      "id": "hibp",
+      "name": "Have I Been Pwned",
+      "kind": "web",
+      "category": "webtools",
+      "description": "Check whether an email address appears in known data breaches.",
+      "tags": [
+        "breach",
+        "email",
+        "osint"
+      ],
+      "url": "https://haveibeenpwned.com/",
+      "website": "https://haveibeenpwned.com/"
+    },
+    {
+      "id": "virustotal",
+      "name": "VirusTotal",
+      "kind": "web",
+      "category": "webtools",
+      "description": "Multi-engine file and URL reputation checks.",
+      "tags": [
+        "malware",
+        "reputation",
+        "files"
+      ],
+      "url": "https://www.virustotal.com/",
+      "website": "https://www.virustotal.com/"
+    },
+    {
+      "id": "mitre-attack",
+      "name": "MITRE ATT&CK",
+      "kind": "web",
+      "category": "webtools",
+      "description": "Knowledge base of adversary tactics, techniques, and procedures.",
+      "tags": [
+        "framework",
+        "ttp",
+        "reference"
+      ],
+      "url": "https://attack.mitre.org/",
+      "website": "https://attack.mitre.org/"
+    },
+    {
+      "id": "exploit-db",
+      "name": "Exploit-DB",
+      "kind": "web",
+      "category": "webtools",
+      "description": "Public archive of exploits and vulnerable software. Research and patch validation only.",
+      "tags": [
+        "exploits",
+        "vulnerabilities",
+        "reference"
+      ],
+      "url": "https://www.exploit-db.com/",
+      "website": "https://www.exploit-db.com/"
+    },
+    {
+      "id": "gtfobins",
+      "name": "GTFOBins",
+      "kind": "web",
+      "category": "webtools",
+      "description": "Unix binaries that can be abused to bypass local security restrictions.",
+      "tags": [
+        "linux",
+        "privesc",
+        "reference"
+      ],
+      "url": "https://gtfobins.github.io/",
+      "website": "https://gtfobins.github.io/"
+    },
+    {
+      "id": "lolbas",
+      "name": "LOLBAS",
+      "kind": "web",
+      "category": "webtools",
+      "description": "Living-off-the-land binaries and scripts on Windows.",
+      "tags": [
+        "windows",
+        "privesc",
+        "reference"
+      ],
+      "url": "https://lolbas-project.github.io/",
+      "website": "https://lolbas-project.github.io/"
+    },
+    {
+      "id": "hacktricks",
+      "name": "HackTricks",
+      "kind": "web",
+      "category": "webtools",
+      "description": "Practical security notes and methodology for labs and authorized assessments.",
+      "tags": [
+        "methodology",
+        "notes",
+        "reference"
+      ],
+      "url": "https://book.hacktricks.wiki/",
+      "website": "https://book.hacktricks.wiki/"
+    },
+    {
+      "id": "portswigger",
+      "name": "PortSwigger Web Security Academy",
+      "kind": "web",
+      "category": "webtools",
+      "description": "Free, high-quality web security labs and learning material.",
+      "tags": [
+        "learning",
+        "labs",
+        "web"
+      ],
+      "url": "https://portswigger.net/web-security",
+      "website": "https://portswigger.net/web-security"
+    },
+    {
+      "id": "tryhackme",
+      "name": "TryHackMe",
+      "kind": "web",
+      "category": "webtools",
+      "description": "Guided, browser-based security labs for beginners.",
+      "tags": [
+        "learning",
+        "labs",
+        "beginner"
+      ],
+      "url": "https://tryhackme.com/",
+      "website": "https://tryhackme.com/"
+    },
+    {
+      "id": "hackthebox",
+      "name": "Hack The Box",
+      "kind": "web",
+      "category": "webtools",
+      "description": "Hands-on labs and challenges for practicing authorized offensive security.",
+      "tags": [
+        "learning",
+        "labs",
+        "practice"
+      ],
+      "url": "https://www.hackthebox.com/",
+      "website": "https://www.hackthebox.com/"
+    },
+    {
+      "id": "burp-download",
+      "name": "Burp Suite Community",
+      "kind": "web",
+      "category": "webtools",
+      "description": "Download the free community edition of Burp Suite.",
+      "tags": [
+        "web",
+        "proxy",
+        "download"
+      ],
+      "url": "https://portswigger.net/burp/communitydownload",
+      "website": "https://portswigger.net/burp/communitydownload"
+    },
+    {
+      "id": "zap-download",
+      "name": "OWASP ZAP",
+      "kind": "web",
+      "category": "webtools",
+      "description": "Download the Zed Attack Proxy, a free web app scanner and proxy.",
+      "tags": [
+        "web",
+        "scanner",
+        "download"
+      ],
+      "url": "https://www.zaproxy.org/download/",
+      "website": "https://www.zaproxy.org/download/"
+    },
+    {
+      "id": "ghidra-download",
+      "name": "Ghidra",
+      "kind": "web",
+      "category": "webtools",
+      "description": "NSA's open-source software reverse-engineering suite.",
+      "tags": [
+        "reverse engineering",
+        "binary",
+        "download"
+      ],
+      "url": "https://ghidra-sre.org/",
+      "website": "https://ghidra-sre.org/"
+    },
+    {
+      "id": "mobsf-download",
+      "name": "MobSF",
+      "kind": "web",
+      "category": "webtools",
+      "description": "Mobile Security Framework for static and dynamic analysis of Android/iOS apps.",
+      "tags": [
+        "mobile",
+        "android",
+        "ios",
+        "download"
+      ],
+      "url": "https://github.com/MobSF/Mobile-Security-Framework-MobSF",
+      "website": "https://github.com/MobSF/Mobile-Security-Framework-MobSF"
+    },
+    {
+      "id": "seclists",
+      "name": "SecLists",
+      "kind": "web",
+      "category": "webtools",
+      "description": "Collection of wordlists for fuzzing, discovery, and password audits.",
+      "tags": [
+        "wordlists",
+        "fuzzing",
+        "reference"
+      ],
+      "url": "https://github.com/danielmiessler/SecLists",
+      "website": "https://github.com/danielmiessler/SecLists"
+    },
+    {
+      "id": "owasp-wstg",
+      "name": "OWASP WSTG",
+      "kind": "web",
+      "category": "webtools",
+      "description": "Web Security Testing Guide: a structured methodology for web app assessments.",
+      "tags": [
+        "methodology",
+        "web",
+        "reference"
+      ],
+      "url": "https://owasp.org/www-project-web-security-testing-guide/",
+      "website": "https://owasp.org/www-project-web-security-testing-guide/"
+    },
+    {
+      "id": "cve-search",
+      "name": "CVE.org",
+      "kind": "web",
+      "category": "webtools",
+      "description": "Official catalog of disclosed cybersecurity vulnerabilities.",
+      "tags": [
+        "cve",
+        "vulnerabilities",
+        "reference"
+      ],
+      "url": "https://www.cve.org/",
+      "website": "https://www.cve.org/"
+    }
+  ],
+  "categories": [
+    {
+      "id": "recon",
+      "name": "Network Recon",
+      "icon": "📡",
+      "color": "#22d3ee",
+      "blurb": "Map hosts, ports, and services."
+    },
+    {
+      "id": "web",
+      "name": "Web Security",
+      "icon": "🌐",
+      "color": "#a78bfa",
+      "blurb": "Probe, fuzz, and audit web apps."
+    },
+    {
+      "id": "osint",
+      "name": "OSINT",
+      "icon": "🕵️",
+      "color": "#fbbf24",
+      "blurb": "People, domains, and public data."
+    },
+    {
+      "id": "passwords",
+      "name": "Passwords",
+      "icon": "🔑",
+      "color": "#fb7185",
+      "blurb": "Audit credentials and hashes you own."
+    },
+    {
+      "id": "wireless",
+      "name": "Wireless & Traffic",
+      "icon": "📶",
+      "color": "#60a5fa",
+      "blurb": "Capture, inspect, and route traffic."
+    },
+    {
+      "id": "forensics",
+      "name": "Forensics",
+      "icon": "🔬",
+      "color": "#34d399",
+      "blurb": "Triage files, images, and artifacts."
+    },
+    {
+      "id": "code",
+      "name": "Code & Supply Chain",
+      "icon": "💻",
+      "color": "#f97316",
+      "blurb": "Find secrets and insecure dependencies."
+    },
+    {
+      "id": "cloud",
+      "name": "Cloud & Containers",
+      "icon": "☁️",
+      "color": "#38bdf8",
+      "blurb": "Audit images, clusters, and infrastructure."
+    },
+    {
+      "id": "binary",
+      "name": "Binary & Mobile",
+      "icon": "📱",
+      "color": "#f472b6",
+      "blurb": "Reverse engineer apps and binaries."
+    },
+    {
+      "id": "utilities",
+      "name": "Toolchain",
+      "icon": "🧰",
+      "color": "#94a3b8",
+      "blurb": "Runtimes and prerequisites."
+    },
+    {
+      "id": "webtools",
+      "name": "Web Resources",
+      "icon": "🔗",
+      "color": "#2dd4bf",
+      "blurb": "Reference sites and learning labs."
+    }
+  ]
+}
