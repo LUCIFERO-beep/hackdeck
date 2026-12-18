@@ -9,9 +9,13 @@
     "dev": "node scripts/cargo.js run --manifest-path src-tauri/Cargo.toml",
     "start": "node scripts/cargo.js run --manifest-path src-tauri/Cargo.toml",
     "build": "node scripts/cargo.js build --release --manifest-path src-tauri/Cargo.toml",
+    "bundle": "node scripts/bundle.js",
     "test": "node scripts/cargo.js test --manifest-path src-tauri/Cargo.toml",
     "check": "node scripts/cargo.js check --manifest-path src-tauri/Cargo.toml",
     "clean": "node scripts/cargo.js clean --manifest-path src-tauri/Cargo.toml",
     "icons": "node scripts/make-icons.js"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.13.1"
   }
 }

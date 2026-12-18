@@ -4,6 +4,21 @@ A cross-platform security workbench: a broad catalog of open-source security too
 
 🎬 **[Watch the 2.5-minute tutorial video](hackdeck-tutorial.mp4)** — a narrated tour of the app: tools catalog, workflows, scopes, the Deck AI connection, and a real autonomous operator run.
 
+## Install (Windows)
+
+Download an installer from the **[latest release](https://github.com/LUCIFERO-beep/hackdeck/releases/latest)**:
+
+| File | Notes |
+| --- | --- |
+| `HackDeck_0.1.0_x64-setup.exe` | Recommended. Per-user NSIS installer, no admin prompt. |
+| `HackDeck_0.1.0_x64_en-US.msi` | MSI package for managed or scripted deployment. |
+
+Run the installer, then launch **HackDeck** from the Start menu. Nothing else is needed: no Rust, no Node, and no bundled model. Deck AI connects to whichever provider or local server you configure in the app.
+
+The installers are not code-signed, so Windows SmartScreen may show “Windows protected your PC” — choose **More info → Run anyway**. WebView2 ships with Windows 10/11; the installer bootstraps it if it is missing. Uninstall from **Settings → Apps → HackDeck**.
+
+macOS and Linux builds are not published yet; build from source with the steps in **Develop** below.
+
 ## Stack
 
 - **Rust + Tauri 2** for the desktop shell, process control, detection, installs, scope checks, and local storage.
@@ -118,6 +133,7 @@ npm.cmd run dev      # cargo run
 npm.cmd run test     # cargo test
 npm.cmd run check    # cargo check
 npm.cmd run build    # release binary (no installer)
+npm.cmd run bundle   # release installers (NSIS .exe + MSI on Windows)
 ```
 
 On Windows the npm scripts call `scripts/cargo.js`, which loads the Visual Studio C++ environment before running cargo, so a plain PowerShell works. If you run `cargo` directly, use a Developer PowerShell for VS 2022. Icons are committed; regenerate them with `node scripts/make-icons.js`.
